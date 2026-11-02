@@ -1,0 +1,23 @@
+{
+  "_nota": "Partners que reciben cotizaciones. La asignación busca primero país + ciudad, después solo país (ciudad \"*\") y al final usa defaultPartner. Agrega más partners copiando el bloque de BWork. Cada uno tiene su landing co-brandeada en /p/<slug>/.",
+  "defaultPartner": "bwork",
+  "partners": [
+    {
+      "slug": "bwork",
+      "name": "BWork",
+      "certification": "Partner autorizado Huawei",
+      "coverage": [{ "country": "CL", "cities": ["*"] }],
+      "email": "bastian.alarcon.alarcon@gmail.com",
+      "phone": "",
+      "whatsapp": "",
+      "address": "",
+      "webhookUrl": "",
+      "cobrand": {
+        "eyebrow": "Huawei IdeaHub, instalada por BWork",
+        "headline": "",
+        "cta": ""
+      },
+      "_todo": "Correo provisorio (personal). TODO_VERIFICAR: teléfono, WhatsApp, dirección y ciudades de cobertura reales."
+    }
+  ]
+}

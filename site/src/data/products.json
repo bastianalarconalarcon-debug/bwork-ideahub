@@ -1,0 +1,85 @@
+{
+  "_nota": "Datos tomados de las fichas oficiales Huawei: ideahub-b3.pdf (rev. abril 2024) e ideahub-board3pro.pdf (rev. octubre 2024). Todo lo que diga TODO_VERIFICAR no está en esas fichas y debe completarse antes de publicar. price_reference: null oculta el precio.",
+  "products": [
+    {
+      "id": "ideahub-b3",
+      "name": "IdeaHub B3",
+      "fullName": "Huawei IdeaHub B3",
+      "bestFor": "Salas de video",
+      "summary": "Todo en un equipo: cámara 4K, micrófonos, parlantes y pizarra. Conecta tu Zoom o Webex desde el notebook.",
+      "image": "/assets/products/b3-front.webp",
+      "imageWidth": 1660,
+      "imageHeight": 1038,
+      "datasheet": { "file": "/datasheets/ideahub-b3.pdf", "revision": "abril 2024" },
+      "price_reference": null,
+      "currency": "CLP",
+      "partner_skus": { "bwork": "TODO_VERIFICAR" },
+      "stripe_payment_link": null,
+      "shopify_variant_ids": {},
+      "sizes": [
+        { "inches": 65, "model": "IHB3-65SA", "dimensions_mm": "916,1 × 1484,5 × 91,6", "package_mm": "1050 × 1650 × 220", "net_weight_kg": "35,5", "gross_weight_kg": "43,0" },
+        { "inches": 75, "model": "IHB3-75SA", "dimensions_mm": "1040,5 × 1705,7 × 91,8", "package_mm": "1170 × 1900 × 220", "net_weight_kg": "47,8", "gross_weight_kg": "57,8" },
+        { "inches": 86, "model": "IHB3-86SA", "dimensions_mm": "1180,6 × 1953,0 × 91,8", "package_mm": "1300 × 2090 × 250", "net_weight_kg": "63,0", "gross_weight_kg": "74,5" }
+      ],
+      "compare": {
+        "camera": "Cámara 4K integrada, con encuadre automático y seguimiento de quien habla",
+        "meetings": "Huawei Cloud Meeting nativo a 1080p, sin PC. Zoom, Webex y otras desde tu notebook (BYOM)",
+        "audio": "6 micrófonos (hasta 10 m, 180°) y 4 parlantes de 30 W",
+        "projection": "IdeaShare app, IdeaShare Key, USB-C, HDMI y NFC",
+        "wireless": "Wi-Fi 6 (2,4 + 5 GHz) y NFC",
+        "security": "Certificación CC EAL5+",
+        "writing": "16 ms de latencia, reconocimiento de trazos"
+      },
+      "specs": [
+        { "group": "Pantalla", "items": [["Resolución", "4K"], ["Retroiluminación", "D-LED"], ["Laminación", "Sin espacio entre vidrio y panel (zero-gap bonding)"], ["Gama de color", "85 % NTSC"], ["Certificaciones", "TÜV Rheinland baja luz azul (hardware) y Eye Comfort"]] },
+        { "group": "Cámara", "items": [["Resolución", "4K"], ["Zoom", "2× digital"], ["Ángulo de visión", "Paneo 80° / inclinación 50°"], ["Distorsión TV", "< 2 %"], ["Seguimiento inteligente", "Sí"]] },
+        { "group": "Audio", "items": [["Micrófonos", "6"], ["Alcance de captación", "10 m"], ["Ángulo de captación", "180°"], ["Parlantes", "4"], ["Potencia máxima", "30 W"], ["Respuesta de frecuencia", "100 Hz a 20 kHz"]] },
+        { "group": "Reuniones", "items": [["Apps nativas", "Huawei Cloud Meeting, SmartRooms"], ["Rendimiento nativo", "1080p a 30 fps"], ["BYOM", "Sí (cable USB-C, IdeaShare app o IdeaShare Key)"]] },
+        { "group": "Escritura", "items": [["Latencia", "16 ms"], ["Reconocimiento inteligente", "Sí"], ["Distancia de detección táctil", "1,5 mm"], ["Guardar pizarra", "Código QR, correo, almacenamiento local, pendrive"]] },
+        { "group": "Conectividad", "items": [["Wi-Fi", "Wi-Fi 6, 2,4 GHz + 5 GHz"], ["NFC", "Sí"], ["Puertos frontales", "1× USB-C, 2× USB 3.0"], ["Puertos laterales", "1× USB 3.0, 2× HDMI IN, 1× HDMI OUT, 1× COM, 1× Line-in 3,5 mm, 1× Line-out 3,5 mm, 1× RJ45 (10/100/1000 Mbit/s)"]] },
+        { "group": "Sistema", "items": [["CPU", "8 núcleos"], ["RAM", "8 GB"], ["Almacenamiento", "64 GB (disponible algo menos por el software preinstalado)"], ["Sistema operativo", "HarmonyOS; Windows con módulo OPS opcional"], ["Idiomas", "Chino, inglés, francés, japonés, español, ruso, portugués e italiano"]] },
+        { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "OPS, IdeaShare Key (USB-C/USB-A), pedestal con ruedas, soporte de muro"]] }
+      ]
+    },
+    {
+      "id": "ideahub-board3pro",
+      "name": "IdeaHub Board 3 Pro",
+      "fullName": "Huawei IdeaHub Board 3 Pro",
+      "bestFor": "Colaboración y aulas",
+      "summary": "Pizarra y proyección para salas de trabajo y aulas. Seguridad CC EAL6+ y Miracast. Para videollamadas usa una cámara externa.",
+      "image": "/assets/products/board3pro-front.webp",
+      "imageWidth": 1660,
+      "imageHeight": 1038,
+      "datasheet": { "file": "/datasheets/ideahub-board3pro.pdf", "revision": "octubre 2024" },
+      "price_reference": null,
+      "currency": "CLP",
+      "partner_skus": { "bwork": "TODO_VERIFICAR" },
+      "stripe_payment_link": null,
+      "shopify_variant_ids": {},
+      "sizes": [
+        { "inches": 65, "model": "IHB2-65PB", "dimensions_mm": "892,5 × 1484,5 × 91,6", "package_mm": "1050 × 1650 × 220", "net_weight_kg": "35,2", "gross_weight_kg": "42,7" },
+        { "inches": 75, "model": "IHB2-75PB", "dimensions_mm": "1016,9 × 1705,7 × 91,8", "package_mm": "1170 × 1900 × 220", "net_weight_kg": "46,7", "gross_weight_kg": "56,7" },
+        { "inches": 86, "model": "IHB2-86PB", "dimensions_mm": "1157,0 × 1953,0 × 91,8", "package_mm": "1300 × 2090 × 250", "net_weight_kg": "61,6", "gross_weight_kg": "73,1" }
+      ],
+      "compare": {
+        "camera": "No incluye. Para videollamadas necesita una cámara externa",
+        "meetings": "Huawei Cloud Meeting nativo a 1080p, con cámara externa",
+        "audio": "6 micrófonos (hasta 10 m, 180°) y 4 parlantes de 30 W",
+        "projection": "IdeaShare app, IdeaShare Key, USB-C, HDMI, NFC y Miracast. Control desde el teléfono",
+        "wireless": "Doble módulo Wi-Fi 5 + Wi-Fi 6 (2,4 + 5 GHz) y NFC",
+        "security": "Certificación CC EAL6+ y bloqueo de pantalla con clave",
+        "writing": "16 ms de latencia, reconocimiento de trazos y pizarras favoritas"
+      },
+      "specs": [
+        { "group": "Pantalla", "items": [["Resolución", "4K"], ["Retroiluminación", "D-LED"], ["Laminación", "Sin espacio entre vidrio y panel (zero bonding), recubrimiento nano"], ["Gama de color", "85 % NTSC"], ["Certificaciones", "TÜV Rheinland baja luz azul (hardware) y Eye Comfort"]] },
+        { "group": "Cámara", "items": [["Cámara integrada", "No. Requiere cámara externa para reuniones de video"]] },
+        { "group": "Audio", "items": [["Micrófonos", "6"], ["Alcance de captación", "10 m"], ["Ángulo de captación", "180°"], ["Parlantes", "4"], ["Potencia máxima", "30 W"], ["Respuesta de frecuencia", "100 Hz a 20 kHz"]] },
+        { "group": "Reuniones (con cámara externa)", "items": [["Apps nativas", "Huawei Cloud Meeting, SmartRooms"], ["Rendimiento nativo", "1080p a 30 fps"]] },
+        { "group": "Escritura", "items": [["Latencia", "16 ms"], ["Reconocimiento inteligente", "Sí"], ["Distancia de detección táctil", "1,5 mm"], ["Guardar pizarra", "Código QR, correo, almacenamiento local, pendrive"]] },
+        { "group": "Conectividad", "items": [["Wi-Fi", "Doble módulo Wi-Fi 5 + Wi-Fi 6, 2,4 GHz + 5 GHz"], ["NFC", "Sí"], ["Puertos frontales", "1× USB-C, 2× USB 3.0"], ["Puertos laterales", "2× USB 2.0, 1× USB 3.0, 1× USB Type-B, 2× HDMI IN, 1× HDMI OUT, 1× COM, 1× Line-in 3,5 mm, 1× Line-out 3,5 mm, 1× RJ45 (10/100/1000 Mbit/s)"]] },
+        { "group": "Sistema", "items": [["CPU", "8 núcleos"], ["RAM", "8 GB"], ["Almacenamiento", "64 GB (disponible algo menos por el software preinstalado)"], ["Sistema operativo", "HarmonyOS; Windows con módulo OPS opcional"]] },
+        { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "IdeaShare Key (USB-C/USB-A), pedestal con ruedas, soporte de muro"]] }
+      ]
+    }
+  ]
+}

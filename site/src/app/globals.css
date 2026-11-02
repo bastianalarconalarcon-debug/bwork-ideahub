@@ -1,0 +1,319 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ---------- Tokens de marca BWork (paleta clara "Perla y champagne") ---------- */
+@theme {
+  --color-white: #ffffff;
+  --color-pearl: #f6f5f2; /* hero, secciones alternas y fondo del render */
+  --color-sand: #ece9e2; /* bordes y superficies secundarias */
+  --color-paper: #ffffff;
+  --color-text: #1d1d1f;
+  --color-stone: #6e6e73; /* texto secundario: 4,7:1 sobre perla */
+  --color-champagne: #c9b38a; /* botón principal (texto tinta 9,4:1) y detalles */
+  --color-bronze: #75603f; /* enlaces y eyebrows: 5,9:1 sobre blanco */
+  --color-ink: #0e0e10; /* solo texto y estados seleccionados, nunca fondos de sección */
+  --color-bone: #f5f3ee;
+  --color-line: #ece9e2;
+  --color-field: #8f8a80; /* borde de campos de formulario: 3,4:1 sobre blanco */
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-harmony), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-harmony), ui-sans-serif, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #c9b38a;
+  --primary-foreground: #0e0e10;
+  --secondary: #ece9e2;
+  --secondary-foreground: #1d1d1f;
+  --muted: #f6f5f2;
+  --muted-foreground: #6e6e73;
+  --accent: #f6f5f2;
+  --accent-foreground: #1d1d1f;
+  --destructive: #b42318;
+  --border: #ece9e2;
+  --input: #8f8a80;
+  --ring: #75603f;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #c9b38a;
+    color: #0e0e10;
+  }
+}
+
+/* ---------- Escala tipográfica fluida ---------- */
+@utility text-display {
+  text-wrap: balance;
+  font-family: var(--font-harmony-display), var(--font-harmony), ui-sans-serif, sans-serif;
+  font-size: clamp(3rem, 8.2vw, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+@utility text-headline {
+  text-wrap: balance;
+  font-family: var(--font-harmony-display), var(--font-harmony), ui-sans-serif, sans-serif;
+  font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+@utility text-title {
+  text-wrap: balance;
+  font-family: var(--font-harmony-display), var(--font-harmony), ui-sans-serif, sans-serif;
+  font-size: clamp(1.625rem, 2.8vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+@utility text-lead {
+  font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+  line-height: 1.5;
+  font-weight: 300;
+}
+@utility text-eyebrow {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+/* ---------- Botones de marca ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 120ms var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+@utility btn-champagne {
+  background: var(--color-champagne);
+  color: var(--color-ink);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #d8c59f;
+    }
+  }
+}
+@utility btn-ink {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #2a2a2e;
+    }
+  }
+}
+@utility btn-ghost-light {
+  color: var(--color-text);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #8f8a80;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #f6f5f2;
+    }
+  }
+}
+
+/* ---------- Layout ---------- */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Menú móvil (popover nativo): entra desde la derecha, 300 ms con la curva de drawer. */
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(86vw, 24rem);
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  padding: 0;
+  flex-direction: column;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition:
+    transform 300ms var(--ease-drawer),
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+  &:popover-open {
+    display: flex;
+    transform: translateX(0);
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+  &::backdrop {
+    background: rgb(14 14 16 / 0);
+    transition:
+      background-color 300ms var(--ease-out),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+  &:popover-open::backdrop {
+    background: rgb(14 14 16 / 0.25);
+    @starting-style {
+      background: rgb(14 14 16 / 0);
+    }
+  }
+  /* Movimiento reducido: sin deslizamiento, solo fundido. */
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity 200ms var(--ease-out),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+    &:popover-open {
+      transform: none;
+      opacity: 1;
+      @starting-style {
+        transform: none;
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* Acordeón nativo (receta "Accordion / collapse" de animate): altura + opacidad, 200 ms.
+   interpolate-size permite animar hasta `auto`; sin soporte, abre al instante como antes. */
+.disclosure {
+  interpolate-size: allow-keywords;
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 200ms var(--ease-out),
+      opacity 200ms var(--ease-out),
+      content-visibility 200ms allow-discrete;
+  }
+  &[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::details-content {
+      transition:
+        opacity 200ms var(--ease-out),
+        content-visibility 200ms allow-discrete;
+    }
+  }
+}
+
+/* Contador de la cotización: aparece desde 0,95 para confirmar que el equipo se agregó. */
+.badge-pop {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  @starting-style {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
+/* Cambio de modelo en especificaciones: solo opacidad (son datos que se leen). */
+.fade-swap {
+  transition: opacity 150ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Ancla con espacio para la nav fija. */
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

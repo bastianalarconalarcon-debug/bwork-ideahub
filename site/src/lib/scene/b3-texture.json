@@ -1,0 +1,21 @@
+{
+  "_fuente": "Guía de decoración de salas IdeaHub (HarmonyOS), pág. 24: vista frontal y trasera del IdeaHub B3 65.",
+  "front": {
+    "width": 4096,
+    "height": 2530
+  },
+  "rear": {
+    "width": 4096,
+    "height": 2526
+  },
+  "screen": {
+    "x": 0,
+    "y": 0.0506,
+    "w": 1,
+    "h": 0.9059
+  },
+  "camera": {
+    "x": 0.5012,
+    "y": 0.0183
+  }
+}

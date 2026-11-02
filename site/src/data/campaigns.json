@@ -1,0 +1,16 @@
+{
+  "_nota": "Cada campaña genera una landing en /c/<slug>/ que reutiliza la página con su propio eslogan, bajada y botón. Los campos vacíos usan el texto por defecto. 'partner' fuerza a qué partner llegan los leads de esa landing. 'product' destaca un modelo en el hero.",
+  "campaigns": [
+    {
+      "slug": "sala-de-directorio",
+      "_ejemplo": "Campaña de ejemplo para salas de directorio. Edítala o bórrala.",
+      "title": "IdeaHub B3 para salas de directorio",
+      "eyebrow": "Huawei IdeaHub B3",
+      "headline": "La sala de directorio, resuelta.",
+      "subheadline": "Cámara 4K que sigue a quien habla, audio que llega hasta el fondo y una pantalla que se ve como mobiliario. Instalada por BWork.",
+      "cta": "Cotizar para mi directorio",
+      "partner": "",
+      "product": "ideahub-b3"
+    }
+  ]
+}

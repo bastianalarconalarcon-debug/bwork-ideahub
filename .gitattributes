@@ -1,0 +1,8 @@
+# Fin de línea LF en el repositorio: evita cambios falsos entre Windows y Mac.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary

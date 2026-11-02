@@ -1,0 +1,19 @@
+# Material original pesado: se comparte aparte (OneDrive/Drive), no en Git.
+/Assets/
+/*.pdf
+
+# Salidas generadas (se regeneran con npm run qa / npm run marketing-kit)
+/qa/
+/marketing-kit/
+
+# Local de cada computador
+.DS_Store
+Thumbs.db
+*.log
+
+# Material de assets suelto en la raíz (se comparte aparte, igual que Assets/)
+/*.zip
+/*.rar
+
+# Caché de Cloudflare (contiene el ID de la cuenta)
+.wrangler/

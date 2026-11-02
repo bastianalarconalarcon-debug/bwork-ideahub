@@ -1,0 +1,5 @@
+{
+  "_nota": "Solo clientes y testimonios reales, con su autorización. Mientras las listas estén vacías la sección no aparece en el sitio. logo: ruta en /public (ej. /assets/clients/empresa.svg).",
+  "clients": [],
+  "testimonials": []
+}

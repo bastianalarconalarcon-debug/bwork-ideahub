@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Render IdeaHub</title>
+<style>html,body{margin:0;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+  // Página de render para scripts/generate-frames.mjs.
+  // Parámetros: ?w=1600&h=900&bg=f6f5f2&light=1&mode=photo|procedural&glb=1
+  import * as THREE from "three";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+  import { createIdeaHubScene } from "/scene/ideahub-scene.js";
+
+  const q = new URLSearchParams(location.search);
+  const w = Number(q.get("w") || 1600);
+  const h = Number(q.get("h") || 900);
+  const background = "#" + (q.get("bg") || "0e0e10");
+  document.body.style.background = background;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(w, h);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(renderer.domElement);
+
+  const loadImage = async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return img;
+  };
+
+  const options = { background, light: q.get("light") === "1" };
+  if (q.get("glb")) {
+    options.model = (await new GLTFLoader().loadAsync("/public/models/ideahub.glb")).scene;
+  } else if (q.get("mode") !== "procedural") {
+    [options.front, options.rear, options.meta] = await Promise.all([
+      loadImage("/public/assets/render/b3-front.webp"),
+      loadImage("/public/assets/render/b3-rear.webp"),
+      fetch("/scene/b3-texture.json").then((r) => r.json()),
+    ]);
+  } else {
+    options.screenImage = await loadImage("/public/assets/render/b3-front.webp");
+    options.meta = await fetch("/scene/b3-texture.json").then((r) => r.json());
+    delete options.meta.rear; // sin trasera: modelo procedural con la pantalla de la foto
+  }
+
+  const s = createIdeaHubScene(renderer, options);
+  s.setAspect(w / h);
+
+  window.renderFrame = (p) => {
+    s.update(p);
+    renderer.render(s.scene, s.camera);
+  };
+  window.ready = true;
+</script>
+</body>
+</html>
