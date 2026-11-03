@@ -161,7 +161,11 @@ El código está en `src/lib/commerce/`.
 
 `npm run build` genera `out/`, un sitio 100 % estático:
 
-**Publicación actual: Cloudflare** (Workers con assets estáticos, la versión actual de Cloudflare Pages), en https://bwork-ideahub.kabas0508.workers.dev. La configuración está en `wrangler.jsonc`. Para volver a publicar:
+**Publicación actual: Cloudflare** (Workers con assets estáticos, la versión actual de Cloudflare Pages), en https://bwork-ideahub.kabas0508.workers.dev. La configuración está en `wrangler.jsonc`.
+
+**Automática:** el repositorio de GitHub está conectado a Cloudflare. Cada cambio que se sube a `main` se compila (`npm run build` dentro de `site/`) y se publica solo (`npx wrangler deploy`). El estado de cada build se ve en el panel de Cloudflare, en *Workers & Pages › bwork-ideahub › Deployments*.
+
+**A mano** (si hiciera falta publicar sin pasar por GitHub):
 
 ```bash
 npx wrangler login     # una vez por computador
