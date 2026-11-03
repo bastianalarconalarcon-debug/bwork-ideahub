@@ -17,7 +17,16 @@ export function SequenceStage({ progress }: { progress: MotionValue<number> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scheduleRef = useRef<() => void>(() => {});
   // target es fraccionario (p. ej. 41,6): se dibujan los frames 41 y 42 mezclados al 60 %.
-  const stateRef = useRef({ images: [] as (HTMLImageElement | null)[], count: 0, target: 0, drawn: "", size: "", settle: 0 });
+  const stateRef = useRef({
+    images: [] as (HTMLImageElement | null)[],
+    count: 0,
+    target: 0,
+    drawn: "",
+    drawnIndex: -1, // frame base dibujado, para saber si uno que llega está más cerca
+    size: "",
+    settle: 0,
+    prefetch: (() => {}) as (center: number) => void, // se reemplaza al montar
+  });
 
   const motionOk = "(prefers-reduced-motion: no-preference)";
   preload(frameSrc(SEQUENCE.desktop.dir, 0), { as: "image", fetchPriority: "high", media: `(min-width: 768px) and ${motionOk}` });
@@ -74,6 +83,7 @@ export function SequenceStage({ progress }: { progress: MotionValue<number> }) {
         ctx.globalAlpha = 1;
       }
       s.drawn = key;
+      s.drawnIndex = s.images.indexOf(base);
       s.size = size;
       canvas.style.opacity = "1";
     };
@@ -89,20 +99,32 @@ export function SequenceStage({ progress }: { progress: MotionValue<number> }) {
     });
     ro.observe(canvas);
 
+    const pending = new Set<number>();
     const load = async (i: number) => {
-      if (s.images[i] || cancelled) return;
+      if (i < 0 || i >= s.count || s.images[i] || pending.has(i) || cancelled) return;
+      pending.add(i);
       const img = new Image();
       img.decoding = "async";
       img.src = frameSrc(set.dir, i);
       try {
         await img.decode();
       } catch {
+        pending.delete(i);
         return;
       }
+      pending.delete(i);
       if (cancelled) return;
       s.images[i] = img;
-      // Redibuja si el frame que llegó está junto al que se muestra.
-      if (!s.drawn || Math.abs(i - s.target) < 2) scheduleRef.current();
+      // Redibuja si el frame que llegó es vecino del objetivo o queda más cerca que el que se ve:
+      // si no, el canvas se quedaría pegado en un frame lejano hasta el próximo scroll.
+      if (s.drawnIndex < 0 || Math.abs(i - s.target) < 2 || Math.abs(i - s.target) < Math.abs(s.drawnIndex - s.target)) {
+        scheduleRef.current();
+      }
+    };
+    // Prioridad: los frames alrededor de donde está el visitante, antes que el resto de la cola.
+    s.prefetch = (center: number) => {
+      const c = Math.round(center);
+      for (let d = -4; d <= 10; d++) load(c + d);
     };
     // Tandas de 6 en paralelo para no saturar la red.
     const queue = async (indices: number[]) => {
@@ -123,7 +145,11 @@ export function SequenceStage({ progress }: { progress: MotionValue<number> }) {
       queue(all.filter((i) => i % 4 === 0)).then(() => queue(all.filter((i) => i % 4 !== 0)));
     };
     const timer = window.setTimeout(start, 3500);
-    load(0).then(() => events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true })));
+    // Los listeners van desde ya: si el visitante baja mientras carga el primer frame, no espera 3,5 s.
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+    load(0);
+    // Si la página abre a media secuencia (recarga, enlace), esos frames primero.
+    if (s.target > 1) s.prefetch(s.target);
 
     return () => {
       cancelled = true;
@@ -159,6 +185,7 @@ export function SequenceStage({ progress }: { progress: MotionValue<number> }) {
     if (!s.count) return;
     cancelAnimationFrame(s.settle);
     s.settle = 0;
+    s.prefetch(p * (s.count - 1));
     s.target = Math.min(s.count - 1, Math.max(0, p * (s.count - 1)));
     scheduleRef.current();
   });
