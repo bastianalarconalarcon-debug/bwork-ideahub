@@ -171,7 +171,6 @@ npm run deploy         # compila y sube out/
 | Plataforma | Cómo |
 |---|---|
 | Cloudflare | `npm run deploy` (usa `wrangler.jsonc`) |
-| Vercel | `npx vercel` o importar el repo (detecta Next.js). El deploy sin cuenta del repo ya no funciona: Vercel ahora exige su CLI con sesión iniciada |
 | Netlify | Build command `npm run build`, publish directory `site/out` |
 | Cloudflare Pages | Build `npm run build`, output `out` |
 | S3, hosting del partner, cPanel | Sube el contenido de `out/` tal cual |

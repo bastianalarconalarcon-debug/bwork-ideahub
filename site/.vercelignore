@@ -1,6 +1,0 @@
-# Lo que nunca se sube a Vercel (Vercel compila el sitio desde el código).
-.env*
-!.env.example
-.wrangler
-out
-.next
