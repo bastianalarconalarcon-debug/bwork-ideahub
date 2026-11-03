@@ -110,7 +110,7 @@ function summary(lead: LeadPayload) {
     `Cotización ${site.name} · Huawei IdeaHub`,
     "",
     `Nombre: ${lead.name}`,
-    `Empresa: ${lead.company}`,
+    ...(lead.company ? [`Empresa: ${lead.company}`] : []),
     ...(lead.role ? [`Cargo: ${lead.role}`] : []),
     `Correo: ${lead.email}`,
     `Teléfono: ${lead.phone}`,
@@ -150,7 +150,7 @@ export async function submitLead(
     else if (url) ok = await sendWebhook(url, lead);
     else {
       const to = partner.email || site.contact.email;
-      const subject = `Cotización IdeaHub · ${lead.company}`;
+      const subject = `Visita IdeaHub · ${lead.company || lead.name}`;
       return {
         status: "mailto",
         partner,

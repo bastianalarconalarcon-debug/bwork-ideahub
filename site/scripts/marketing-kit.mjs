@@ -21,7 +21,7 @@ const SHOTS = [
   ["hero-camara", "#producto", 0.49],
   ["hero-pizarra", "#producto", 0.7],
   ["hero-soporte", "#producto", 1],
-  ["ambientes", "#ambientes"],
+  ["para-quien", "#para-quien"],
   ["modelos", "#modelos"],
   ["especificaciones", "#especificaciones"],
   ["cotizar", "#cotizar"],

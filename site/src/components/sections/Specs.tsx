@@ -84,7 +84,8 @@ export function Specs({ products, t }: { products: Product[]; t: Dictionary["spe
             {t.source} {product.datasheet.revision}.{" "}
             <a href={product.datasheet.file} target="_blank" rel="noopener" className="text-bronze underline underline-offset-4">
               PDF
-            </a>
+            </a>{" "}
+            {t.opsSource}
           </p>
         </div>
       </div>

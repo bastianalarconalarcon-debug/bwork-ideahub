@@ -1,12 +1,12 @@
 {
-  "_nota": "Datos tomados de las fichas oficiales Huawei: ideahub-b3.pdf (rev. abril 2024) e ideahub-board3pro.pdf (rev. octubre 2024). Todo lo que diga TODO_VERIFICAR no está en esas fichas y debe completarse antes de publicar. price_reference: null oculta el precio.",
+  "_nota": "Datos tomados de las fichas oficiales Huawei: ideahub-b3.pdf (rev. abril 2024) e ideahub-board3pro.pdf (rev. octubre 2024). Todo lo que diga TODO_VERIFICAR no está en esas fichas y debe completarse antes de publicar. price_reference: null oculta el precio. El grupo Computador Windows (OPS opcional) viene de datos entregados por Huawei, no de las fichas.",
   "products": [
     {
       "id": "ideahub-b3",
       "name": "IdeaHub B3",
       "fullName": "Huawei IdeaHub B3",
-      "bestFor": "Salas de video",
-      "summary": "Todo en un equipo: cámara 4K, micrófonos, parlantes y pizarra. Conecta tu Zoom o Webex desde el notebook.",
+      "bestFor": "Para trabajar y reunirte",
+      "summary": "Cámara 4K, micrófonos y parlantes integrados, en una pantalla táctil con pizarra. La indicada para el estudio de la casa.",
       "image": "/assets/products/b3-front.webp",
       "imageWidth": 1660,
       "imageHeight": 1038,
@@ -38,6 +38,7 @@
         { "group": "Escritura", "items": [["Latencia", "16 ms"], ["Reconocimiento inteligente", "Sí"], ["Distancia de detección táctil", "1,5 mm"], ["Guardar pizarra", "Código QR, correo, almacenamiento local, pendrive"]] },
         { "group": "Conectividad", "items": [["Wi-Fi", "Wi-Fi 6, 2,4 GHz + 5 GHz"], ["NFC", "Sí"], ["Puertos frontales", "1× USB-C, 2× USB 3.0"], ["Puertos laterales", "1× USB 3.0, 2× HDMI IN, 1× HDMI OUT, 1× COM, 1× Line-in 3,5 mm, 1× Line-out 3,5 mm, 1× RJ45 (10/100/1000 Mbit/s)"]] },
         { "group": "Sistema", "items": [["CPU", "8 núcleos"], ["RAM", "8 GB"], ["Almacenamiento", "64 GB (disponible algo menos por el software preinstalado)"], ["Sistema operativo", "HarmonyOS; Windows con módulo OPS opcional"], ["Idiomas", "Chino, inglés, francés, japonés, español, ruso, portugués e italiano"]] },
+        { "group": "Computador Windows (OPS opcional)", "items": [["Sistema", "Windows 11, junto a HarmonyOS"], ["Procesador", "Intel Core i5 o i7 de 12.ª generación (por ejemplo OPS i7-12700, OPSW022Z)"], ["Memoria", "16 GB DDR4"], ["Almacenamiento", "512 GB SSD"], ["Conectividad", "Wi-Fi 6, Bluetooth y salida de video 4K independiente"], ["Instalación", "Dentro del slot de la pantalla, sin cables a la vista"]] },
         { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "OPS, IdeaShare Key (USB-C/USB-A), pedestal con ruedas, soporte de muro"]] }
       ]
     },
@@ -45,8 +46,8 @@
       "id": "ideahub-board3pro",
       "name": "IdeaHub Board 3 Pro",
       "fullName": "Huawei IdeaHub Board 3 Pro",
-      "bestFor": "Colaboración y aulas",
-      "summary": "Pizarra y proyección para salas de trabajo y aulas. Seguridad CC EAL6+ y Miracast. Para videollamadas usa una cámara externa.",
+      "bestFor": "Para crear y dibujar",
+      "summary": "Pantalla táctil y pizarra, con Miracast y seguridad CC EAL6+. No trae cámara: para videollamadas se le suma una externa.",
       "image": "/assets/products/board3pro-front.webp",
       "imageWidth": 1660,
       "imageHeight": 1038,
@@ -78,7 +79,8 @@
         { "group": "Escritura", "items": [["Latencia", "16 ms"], ["Reconocimiento inteligente", "Sí"], ["Distancia de detección táctil", "1,5 mm"], ["Guardar pizarra", "Código QR, correo, almacenamiento local, pendrive"]] },
         { "group": "Conectividad", "items": [["Wi-Fi", "Doble módulo Wi-Fi 5 + Wi-Fi 6, 2,4 GHz + 5 GHz"], ["NFC", "Sí"], ["Puertos frontales", "1× USB-C, 2× USB 3.0"], ["Puertos laterales", "2× USB 2.0, 1× USB 3.0, 1× USB Type-B, 2× HDMI IN, 1× HDMI OUT, 1× COM, 1× Line-in 3,5 mm, 1× Line-out 3,5 mm, 1× RJ45 (10/100/1000 Mbit/s)"]] },
         { "group": "Sistema", "items": [["CPU", "8 núcleos"], ["RAM", "8 GB"], ["Almacenamiento", "64 GB (disponible algo menos por el software preinstalado)"], ["Sistema operativo", "HarmonyOS; Windows con módulo OPS opcional"]] },
-        { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "IdeaShare Key (USB-C/USB-A), pedestal con ruedas, soporte de muro"]] }
+        { "group": "Computador Windows (OPS opcional)", "items": [["Sistema", "Windows 11, junto a HarmonyOS"], ["Procesador", "Intel Core i5 o i7 de 12.ª generación (por ejemplo OPS i7-12700, OPSW022Z)"], ["Memoria", "16 GB DDR4"], ["Almacenamiento", "512 GB SSD"], ["Conectividad", "Wi-Fi 6, Bluetooth y salida de video 4K independiente"], ["Instalación", "Dentro del slot de la pantalla, sin cables a la vista"]] },
+        { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "OPS, IdeaShare Key (USB-C/USB-A), pedestal con ruedas, soporte de muro"]] }
       ]
     }
   ]

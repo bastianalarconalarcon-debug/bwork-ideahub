@@ -79,6 +79,7 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
         <p className="text-eyebrow text-bronze">{product.bestFor}</p>
         <h3 className="mt-2 text-title">{product.name}</h3>
         <p className="mt-3 text-text/75">{product.summary}</p>
+        <p className="mt-3 text-sm text-bronze">{t.ops}</p>
 
         <fieldset className="mt-7">
           <legend className="text-sm text-stone">{t.size}</legend>

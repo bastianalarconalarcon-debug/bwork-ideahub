@@ -3,9 +3,9 @@
 
 const es = {
   meta: {
-    title: "Huawei IdeaHub B3 y Board 3 Pro en Chile · BWork",
+    title: "Huawei IdeaHub para tu casa: oficina, estudio y cine · BWork",
     description:
-      "Pantallas Huawei IdeaHub B3 y Board 3 Pro para salas de reunión, directorios y aulas. Cotiza con BWork, partner autorizado Huawei, con instalación y soporte.",
+      "Pantalla táctil 4K de hasta 86 pulgadas para la oficina de tu casa: videollamadas, Windows con OPS y cine. Instalada por BWork, partner autorizado Huawei.",
   },
 
   nav: {
@@ -13,7 +13,7 @@ const es = {
     board: "Board 3 Pro",
     specs: "Especificaciones",
     faq: "Preguntas",
-    quote: "Cotizar",
+    quote: "Agendar visita",
     menu: "Abrir menú",
     close: "Cerrar menú",
     home: "inicio",
@@ -21,16 +21,15 @@ const es = {
   },
 
   // Eslogan. Opciones descartadas, por si quieres probar otra:
-  //   "La reunión empieza cuando entras."
-  //   "Se ve como un mueble. Trabaja como un equipo."
-  //   "A la altura de lo que se decide en ella."
-  //   "Menos cables. Más reunión."
+  //   "Trabaja de día. Mira cine de noche."
+  //   "Una pantalla. Toda la casa."
+  //   "El estudio que tu casa merecía."
   hero: {
-    eyebrow: "Huawei IdeaHub, instalada por BWork",
-    headline: "Una pantalla.\nToda la sala.",
+    eyebrow: "Huawei IdeaHub, instalada en tu casa por BWork",
+    headline: "La oficina de tu casa.\nY de noche, el cine.",
     subheadline:
-      "La videollamada y la pizarra en un solo equipo, de 65, 75 u 86 pulgadas. Te lo dejamos instalado y funcionando.",
-    primaryCta: "Cotizar con BWork",
+      "Una pantalla táctil 4K de hasta 86 pulgadas. De día trabajas en ella; de noche la llevas al living.",
+    primaryCta: "Agendar una visita",
     demoCta: "Agendar demo",
     whatsappCta: "Hablar por WhatsApp",
     scrollHint: "Desliza",
@@ -75,32 +74,28 @@ const es = {
   ],
 
   rooms: {
-    eyebrow: "Ambientes",
-    title: "Una para cada sala.",
+    eyebrow: "Para quién",
+    title: "Para quien trabaja desde su casa.",
     items: [
       {
-        id: "directorio",
-        name: "Directorio",
-        body: "La sesión de directorio y esa presentación al cliente que no puede salir mal.",
-        image: "/assets/rooms/directorio.webp",
+        id: "ejecutivos",
+        name: "Ejecutivos",
+        body: "El directorio a las nueve y la casa a las seis. La reunión importante la das desde el estudio, con una cámara que te sigue.",
       },
       {
-        id: "sala",
-        name: "Sala de reuniones",
-        body: "La reunión de los lunes y la videollamada con regiones.",
-        image: "/assets/rooms/sala-reuniones.webp",
+        id: "musica",
+        name: "DJs y productores",
+        body: "FL Studio en 86 pulgadas, con Windows dentro de la pantalla. Ves la sesión completa y mueves las pistas con el dedo.",
       },
       {
-        id: "aula",
-        name: "Aula",
-        body: "Clases híbridas, con el notebook del profesor en grande y sin cables.",
-        image: "/assets/rooms/aula.webp",
+        id: "arquitectura",
+        name: "Arquitectos y diseñadores",
+        body: "Abres el plano, lo marcas con el lápiz y se lo muestras al cliente en la misma videollamada.",
       },
       {
-        id: "abierto",
-        name: "Espacio abierto",
-        body: "Conversaciones rápidas de pie, sin tener que reservar sala.",
-        image: "/assets/rooms/espacio-abierto.webp",
+        id: "cine",
+        name: "Cine en casa",
+        body: "El viernes en la noche, la misma pantalla se va al living.",
       },
     ],
   },
@@ -111,9 +106,10 @@ const es = {
     sizes: "Tamaños",
     size: "Tamaño",
     inches: "pulgadas",
-    addToQuote: "Agregar a la cotización",
-    added: "Agregado",
+    addToQuote: "Me interesa",
+    added: "Anotado",
     datasheet: "Ficha técnica (PDF)",
+    ops: "Windows 11 con OPS i5 o i7 (opcional)",
     compareTitle: "Comparar",
     rows: {
       camera: "Cámara",
@@ -131,6 +127,7 @@ const es = {
     eyebrow: "Especificaciones",
     title: "Todos los datos.",
     source: "Fuente: ficha técnica Huawei, revisión de",
+    opsSource: "Módulo OPS: datos de Huawei.",
     sizesGroup: "Tamaños y pesos",
     model: "Modelo",
     dimensions: "Dimensiones (alto × ancho × fondo, mm)",
@@ -180,59 +177,62 @@ const es = {
     title: "Preguntas frecuentes.",
     items: [
       {
+        q: "¿Sirve para ver películas?",
+        a: "Sí. Le conectas un Apple TV, un Chromecast o una consola a una de sus dos entradas HDMI. Trae cuatro parlantes que suman 30 W y una salida de audio para agregar una barra de sonido.",
+      },
+      {
+        q: "¿Puedo usar mis programas de Windows, como FL Studio?",
+        a: "Sí, con el módulo OPS: un computador con Windows 11 que va dentro de la pantalla, con Intel Core i5 o i7 de 12.ª generación, 16 GB de RAM y 512 GB SSD. Si prefieres tu notebook, lo conectas por USB-C o HDMI y lo manejas tocando la pantalla.",
+      },
+      {
         q: "¿Cuál es la diferencia entre el IdeaHub B3 y el Board 3 Pro?",
-        a: "El B3 trae cámara 4K, micrófonos y parlantes integrados, y te deja usar Zoom o Webex desde tu notebook: está pensado para salas de video. El Board 3 Pro se enfoca en pizarra y proyección, suma Miracast y seguridad CC EAL6+, pero para videollamadas necesita una cámara externa.",
+        a: "El B3 trae cámara 4K, micrófonos y parlantes integrados: es el indicado si haces videollamadas. El Board 3 Pro se enfoca en pizarra y proyección, suma Miracast y seguridad CC EAL6+, y para videollamadas necesita una cámara externa.",
       },
       {
-        q: "¿Necesito un computador para hacer videollamadas?",
-        a: "Con el IdeaHub B3, no: Huawei Cloud Meeting corre en el equipo a 1080p. Si tu empresa usa Zoom o Webex, conectas tu notebook por USB-C o con la llave IdeaShare y la reunión pasa a la pantalla, con la cámara y el audio del IdeaHub.",
+        q: "¿Se puede mover entre habitaciones?",
+        a: "Sí, con el pedestal con ruedas opcional. Ojo con el peso: la de 86 pulgadas pesa 63 kg, así que se mueve entre dos personas y por piso parejo. Si va fija, la montamos en el muro.",
       },
       {
-        q: "¿Puedo proyectar sin conectarme a la red de la empresa?",
-        a: "Sí. El IdeaHub crea su propia conexión Wi-Fi directa, así que proyectas en 4K desde el notebook o el teléfono sin clave de red. También puedes usar la llave IdeaShare, un cable USB-C o HDMI, o NFC con teléfonos Huawei.",
-      },
-      {
-        q: "¿Se instala en el muro o va en un pedestal?",
-        a: "Las dos opciones. Hay soporte de muro y pedestal con ruedas como accesorios opcionales. Lo definimos en la visita según la sala.",
+        q: "¿Mis visitas pueden proyectar sin la clave del Wi-Fi?",
+        a: "Sí. La pantalla crea su propia conexión directa, así que proyectan en 4K desde su teléfono o notebook sin entrar a la red de tu casa.",
       },
       {
         q: "¿Cuánto cuesta?",
-        a: "Depende del modelo, el tamaño, la cantidad de salas y el tipo de montaje. Arma tu cotización en el formulario y te enviamos el detalle.",
+        a: "Depende del modelo, el tamaño, el OPS y el montaje. Agenda una visita y te enviamos una propuesta con el detalle.",
       },
     ],
   },
 
   quote: {
-    eyebrow: "Cotización",
-    title: "Cotiza con BWork.",
-    body: "Cuéntanos de tus salas. Te responde un especialista de BWork, del mismo equipo que después instala tu IdeaHub y le da soporte.",
+    eyebrow: "Visita",
+    title: "Agenda una visita.",
+    body: "Vamos a tu casa, vemos el espacio y te recomendamos tamaño, montaje y OPS. Después la instalamos y seguimos a cargo del soporte.",
     listTitle: "Tu selección",
     listEmpty: "Aún no agregas equipos. Puedes elegirlos en el formulario o en Modelos.",
     remove: "Quitar",
     fields: {
       name: "Nombre",
-      company: "Empresa",
+      company: "Empresa (opcional)",
       role: "Cargo",
       email: "Correo",
       phone: "Teléfono",
       country: "País",
-      city: "Ciudad",
+      city: "Comuna o ciudad",
       model: "Modelo de interés",
       rooms: "Cantidad de salas",
       message: "Mensaje",
-      messagePlaceholder: "Ej.: dos salas de 8 personas y un directorio.",
+      messagePlaceholder: "Ej.: estudio de 4 × 3 m; también la quiero para ver películas en el living.",
     },
     modelUnsure: "Aún no lo sé",
-    consent:
-      "Acepto que BWork use estos datos para responder mi cotización y que los comparta con el partner Huawei asignado a mi ciudad.",
+    consent: "Acepto que BWork use estos datos para coordinar mi visita y responder mi solicitud.",
     consentLink: "Cómo usamos tus datos",
     marketing: "Quiero recibir novedades de BWork (opcional).",
-    submit: "Enviar cotización",
+    submit: "Agendar visita",
     sending: "Enviando…",
     required: "Obligatorio",
     invalidEmail: "Revisa el correo",
     successTitle: "Listo, la recibimos.",
-    successBody: "Te escribirá {partner} al correo que dejaste.",
+    successBody: "Te escribirá {partner} para coordinar la visita.",
     fallbackTitle: "Falta un paso.",
     fallbackBody:
       "Abrimos tu programa de correo con la cotización lista. Si no se abrió, escríbenos por WhatsApp.",
@@ -257,7 +257,7 @@ const es = {
     legal:
       "Huawei e IdeaHub son marcas registradas de Huawei Technologies Co., Ltd. BWork es partner autorizado Huawei y comercializa estos productos de forma independiente.",
     specsNote:
-      "Especificaciones según fichas técnicas Huawei (abril y octubre de 2024). Pueden variar según configuración y versión.",
+      "Especificaciones según fichas técnicas Huawei (abril y octubre de 2024). Pueden variar según configuración y versión. Datos del módulo OPS entregados por Huawei.",
     privacy: "Privacidad",
     rights: "Todos los derechos reservados.",
   },

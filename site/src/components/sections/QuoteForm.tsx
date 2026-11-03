@@ -45,7 +45,7 @@ const EMPTY: LeadForm = {
   marketing: false,
 };
 
-const REQUIRED: (keyof LeadForm)[] = ["name", "company", "email", "country", "city", "consent"];
+const REQUIRED: (keyof LeadForm)[] = ["name", "email", "country", "city", "consent"];
 
 function Field({
   label,
@@ -213,7 +213,7 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                 <Field label={t.fields.name} required error={errors.name} htmlFor={fid("name")}>
                   <input {...aria("name")} name="name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} className={inputClass} />
                 </Field>
-                <Field label={t.fields.company} required error={errors.company} htmlFor={fid("company")}>
+                <Field label={t.fields.company} htmlFor={fid("company")}>
                   <input {...aria("company")} name="company" autoComplete="organization" value={form.company} onChange={(e) => set("company", e.target.value)} className={inputClass} />
                 </Field>
                 <Field label={t.fields.email} required error={errors.email} htmlFor={fid("email")}>

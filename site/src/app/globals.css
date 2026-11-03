@@ -105,7 +105,7 @@
 @utility text-display {
   text-wrap: balance;
   font-family: var(--font-harmony-display), var(--font-harmony), ui-sans-serif, sans-serif;
-  font-size: clamp(3rem, 8.2vw, 8rem);
+  font-size: clamp(2.5rem, min(7vw, 9svh), 6.5rem);
   line-height: 0.98;
   letter-spacing: -0.045em;
   font-weight: 500;
