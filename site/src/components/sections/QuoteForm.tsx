@@ -186,9 +186,9 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
               noValidate
               className="rounded-3xl bg-paper p-6 ring-1 ring-line md:p-10"
             >
-              <div className="rounded-2xl bg-pearl p-4">
-                <p className="text-sm font-medium">{t.listTitle}</p>
-                {items.length ? (
+              {items.length > 0 && (
+                <div className="mb-8 border-b border-line pb-6">
+                  <p className="text-sm font-medium">{t.listTitle}</p>
                   <ul className="mt-2 flex flex-col gap-1">
                     {items.map((i) => (
                       <li key={`${i.productId}-${i.inches}`} className="flex items-center justify-between gap-3 text-sm">
@@ -206,20 +206,15 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className="mt-1 text-sm text-stone">{t.listEmpty}</p>
-                )}
-              </div>
+                </div>
+              )}
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <Field label={t.fields.name} required error={errors.name} htmlFor={fid("name")}>
                   <input {...aria("name")} name="name" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} className={inputClass} />
                 </Field>
                 <Field label={t.fields.company} required error={errors.company} htmlFor={fid("company")}>
                   <input {...aria("company")} name="company" autoComplete="organization" value={form.company} onChange={(e) => set("company", e.target.value)} className={inputClass} />
-                </Field>
-                <Field label={t.fields.role} htmlFor={fid("role")}>
-                  <input {...aria("role")} name="role" autoComplete="organization-title" value={form.role} onChange={(e) => set("role", e.target.value)} className={inputClass} />
                 </Field>
                 <Field label={t.fields.email} required error={errors.email} htmlFor={fid("email")}>
                   <input {...aria("email")} name="email" type="email" spellCheck={false} autoComplete="email" inputMode="email" value={form.email} onChange={(e) => set("email", e.target.value)} className={inputClass} />
@@ -239,7 +234,7 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                 <Field label={t.fields.city} required error={errors.city} htmlFor={fid("city")}>
                   <input {...aria("city")} name="city" autoComplete="address-level2" value={form.city} onChange={(e) => set("city", e.target.value)} className={inputClass} />
                 </Field>
-                <Field label={t.fields.model} htmlFor={fid("model")}>
+                <Field label={t.fields.model} htmlFor={fid("model")} className="sm:col-span-2">
                   <select {...aria("model")} name="model" value={form.model} onChange={(e) => set("model", e.target.value)} className={inputClass}>
                     <option value="">{t.modelUnsure}</option>
                     {products.map((p) => (
@@ -248,9 +243,6 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                       </option>
                     ))}
                   </select>
-                </Field>
-                <Field label={t.fields.rooms} htmlFor={fid("rooms")}>
-                  <input {...aria("rooms")} name="rooms" type="number" min={1} max={500} inputMode="numeric" value={form.rooms} onChange={(e) => set("rooms", e.target.value)} className={inputClass} />
                 </Field>
                 <Field label={t.fields.message} htmlFor={fid("message")} className="sm:col-span-2">
                   <textarea

@@ -52,7 +52,7 @@ for (const [name, vp] of Object.entries(viewports)) {
   });
   await page.waitForTimeout(900);
   await page.addStyleTag({ content: "header.fixed{visibility:hidden}" });
-  for (const [label, sel] of [["modelos", "#modelos"], ["comparador", "#comparar"], ["formulario", "#cotizar"]]) {
+  for (const [label, sel] of [["modelos", "#modelos"], ["especificaciones", "#especificaciones"], ["formulario", "#cotizar"]]) {
     await page.locator(sel).screenshot({ path: path.join(OUT, `${name}-${label}.png`) });
   }
   await page.screenshot({ path: path.join(OUT, `${name}-full.png`), fullPage: false });

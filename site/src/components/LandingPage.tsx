@@ -4,9 +4,7 @@ import { CookieBanner } from "@/components/analytics/CookieBanner";
 import { HeroIntro } from "@/components/hero/HeroIntro";
 import { HeroScroll } from "@/components/hero/HeroScroll";
 import { Faq } from "@/components/sections/Faq";
-import { HowToBuy } from "@/components/sections/HowToBuy";
 import { Lineup } from "@/components/sections/Lineup";
-import { PartnerLocator } from "@/components/sections/PartnerLocator";
 import { QuoteForm } from "@/components/sections/QuoteForm";
 import { Rooms } from "@/components/sections/Rooms";
 import { SocialProof } from "@/components/sections/SocialProof";
@@ -15,13 +13,12 @@ import { Footer } from "@/components/site/Footer";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Nav } from "@/components/site/Nav";
 import { site } from "@/config/site";
-import { partners, products, socialProof, type LandingOverrides } from "@/lib/data";
+import { products, socialProof, type LandingOverrides } from "@/lib/data";
 import { getDictionary } from "@/i18n";
 
 /** La página completa. /, /p/[partner] y /c/[campana] la reutilizan con distintos textos. */
 export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }) {
   const t = getDictionary();
-  const visiblePartners = overrides.partner ? partners.filter((p) => p.slug === overrides.partner) : partners;
 
   return (
     <>
@@ -83,12 +80,6 @@ export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }
         </Suspense>
         <Suspense>
           <Specs products={products} t={t.specs} />
-        </Suspense>
-        <Suspense>
-          <HowToBuy t={t.howToBuy} />
-        </Suspense>
-        <Suspense>
-          <PartnerLocator partners={visiblePartners} t={t.partners} countries={t.countries} />
         </Suspense>
         <Suspense>
           <SocialProof data={socialProof} t={t.socialProof} />

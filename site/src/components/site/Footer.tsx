@@ -25,8 +25,7 @@ export function Footer({ t, nav, motion }: { t: Dictionary["footer"]; nav: Dicti
           </div>
           <nav aria-label="Pie de página" className="flex flex-wrap gap-x-8 gap-y-1 text-sm text-text/75 [&>a]:py-3 md:[&>a]:py-1">
             <a href="#modelos" className="hover:text-text">{nav.b3}</a>
-            <a href="#comparar" className="hover:text-text">{nav.compare}</a>
-            <a href="#como-comprar" className="hover:text-text">{nav.howToBuy}</a>
+            <a href="#especificaciones" className="hover:text-text">{nav.specs}</a>
             <a href="#cotizar" className="hover:text-text">{nav.quote}</a>
             {social.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener" className="hover:text-text">

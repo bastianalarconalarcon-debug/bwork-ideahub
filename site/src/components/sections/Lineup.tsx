@@ -9,7 +9,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { commerce } from "@/lib/commerce";
 import { quoteList } from "@/lib/commerce/quote-list";
 import { track } from "@/lib/tracking";
-import type { CompareKey, Product } from "@/lib/data";
+import type { Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/i18n";
 
@@ -138,7 +138,6 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
 }
 
 export function Lineup({ products, t, highlight }: { products: Product[]; t: Dictionary["lineup"]; highlight?: string }) {
-  const rows = Object.keys(t.rows) as CompareKey[];
   return (
     <section id="modelos" className="bg-pearl py-24 md:py-36">
       <div className="container-page">
@@ -151,59 +150,6 @@ export function Lineup({ products, t, highlight }: { products: Product[]; t: Dic
           ))}
         </div>
 
-        <div id="comparar" className="mt-24">
-          <h3 className="text-title">{t.compareTitle}</h3>
-          {/* Móvil: cada característica con los dos modelos lado a lado, sin scroll horizontal. */}
-          <dl className="mt-8 md:hidden">
-            {rows.map((key) => (
-              <div key={key} className="border-t border-line py-5">
-                <dt className="text-sm font-medium text-stone">{t.rows[key]}</dt>
-                <dd className="mt-3 grid grid-cols-2 gap-4">
-                  {products.map((p) => (
-                    <div key={p.id}>
-                      <p className="text-xs font-medium text-bronze">{p.name.replace("IdeaHub ", "")}</p>
-                      <p className="mt-1 text-[0.9375rem] leading-snug text-text/90">{p.compare[key]}</p>
-                    </div>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 hidden md:block">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">
-                {products.map((p) => p.name).join(" vs ")}
-              </caption>
-              <thead>
-                <tr className="border-b border-line">
-                  <th scope="col" className="w-40 py-4 pr-6 text-sm font-normal text-stone">
-                    <span className="sr-only">Característica</span>
-                  </th>
-                  {products.map((p) => (
-                    <th key={p.id} scope="col" className="py-4 pr-6 text-lg font-medium">
-                      {p.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((key) => (
-                  <tr key={key} className="border-b border-line align-top">
-                    <th scope="row" className="py-5 pr-6 text-sm font-medium text-stone">
-                      {t.rows[key]}
-                    </th>
-                    {products.map((p) => (
-                      <td key={p.id} className="py-5 pr-6 text-text/90">
-                        {p.compare[key]}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-6 max-w-3xl text-sm text-stone">{t.shared}</p>
-        </div>
       </div>
     </section>
   );

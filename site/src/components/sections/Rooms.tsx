@@ -10,7 +10,7 @@ export function Rooms({ t }: { t: Dictionary["rooms"] }) {
         <SectionHeader eyebrow={t.eyebrow} title={t.title} />
         <ul className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2">
           {t.items.map((room, i) => (
-            <Reveal as="li" key={room.id} delay={(i % 2) * 0.06} className={i % 2 ? "md:mt-24" : ""}>
+            <Reveal as="li" key={room.id} delay={(i % 2) * 0.06}>
               <figure>
                 <div className="overflow-hidden rounded-2xl bg-pearl">
                   <img

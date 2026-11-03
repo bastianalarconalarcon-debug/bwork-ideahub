@@ -11,8 +11,7 @@ const es = {
   nav: {
     b3: "IdeaHub B3",
     board: "Board 3 Pro",
-    compare: "Comparar",
-    howToBuy: "Cómo comprar",
+    specs: "Especificaciones",
     faq: "Preguntas",
     quote: "Cotizar",
     menu: "Abrir menú",
@@ -193,16 +192,8 @@ const es = {
         a: "Sí. El IdeaHub crea su propia conexión Wi-Fi directa, así que proyectas en 4K desde el notebook o el teléfono sin clave de red. También puedes usar la llave IdeaShare, un cable USB-C o HDMI, o NFC con teléfonos Huawei.",
       },
       {
-        q: "¿Qué tamaños hay?",
-        a: "Los dos modelos vienen en 65, 75 y 86 pulgadas. Como referencia, el de 86 pulgadas mide casi 2 metros de ancho. Te ayudamos a elegir según el largo de la sala y la distancia de la última silla.",
-      },
-      {
         q: "¿Se instala en el muro o va en un pedestal?",
         a: "Las dos opciones. Hay soporte de muro y pedestal con ruedas como accesorios opcionales. Lo definimos en la visita según la sala.",
-      },
-      {
-        q: "¿Se pueden administrar muchos equipos a la vez?",
-        a: "Sí. Con IdeaManager el área de TI programa el apagado, instala actualizaciones en lote, recibe alertas de falla y publica avisos en todas las pantallas desde un solo lugar.",
       },
       {
         q: "¿Cuánto cuesta?",
@@ -214,7 +205,7 @@ const es = {
   quote: {
     eyebrow: "Cotización",
     title: "Cotiza con BWork.",
-    body: "Cuéntanos de tus salas. Te responde un especialista de BWork, partner autorizado Huawei.",
+    body: "Cuéntanos de tus salas. Te responde un especialista de BWork, del mismo equipo que después instala tu IdeaHub y le da soporte.",
     listTitle: "Tu selección",
     listEmpty: "Aún no agregas equipos. Puedes elegirlos en el formulario o en Modelos.",
     remove: "Quitar",

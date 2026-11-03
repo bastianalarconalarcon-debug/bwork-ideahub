@@ -23,8 +23,7 @@ const SHOTS = [
   ["hero-soporte", "#producto", 1],
   ["ambientes", "#ambientes"],
   ["modelos", "#modelos"],
-  ["comparar", "#comparar"],
-  ["como-comprar", "#como-comprar"],
+  ["especificaciones", "#especificaciones"],
   ["cotizar", "#cotizar"],
 ];
 

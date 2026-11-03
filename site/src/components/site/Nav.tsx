@@ -25,8 +25,7 @@ export function Nav({ t }: { t: Dictionary["nav"] }) {
   const links = [
     { href: "#modelos", label: t.b3 },
     { href: "#modelos", label: t.board },
-    { href: "#comparar", label: t.compare },
-    { href: "#como-comprar", label: t.howToBuy },
+    { href: "#especificaciones", label: t.specs },
     { href: "#preguntas", label: t.faq },
   ];
   const move = "transition-transform duration-200 ease-[var(--ease-out)] motion-reduce:transition-none";
