@@ -1,9 +1,14 @@
 {
-  "_nota": "Costos de distribuidor en USD (Excel 'Lista de Precios IdeahubBB', noviembre 2026). CONFIDENCIAL: solo se usan al compilar para calcular el precio final; nunca llegan al sitio publicado. Precio final = (pantalla + OPS + controlador + IdeaShare Key + montaje) × (1 + margen) × (1 + IVA) × dólar, redondeado hacia arriba a 'redondeo' pesos.",
+  "_nota": "Costos de distribuidor en USD (Excel 'Lista de Precios IdeahubBB', noviembre 2026). CONFIDENCIAL: solo se usan al compilar para calcular el precio final; nunca llegan al sitio publicado. Precio por transferencia = (pantalla + OPS + controlador + IdeaShare Key + montaje) × (1 + margen) × (1 + IVA) × dólar, redondeado hacia arriba a roundUpTo pesos. Precio con tarjeta: ver payment.",
   "usdToClp": 1000,
   "margin": 0.1,
   "iva": 0.19,
   "roundUpTo": 10000,
+  "payment": {
+    "_nota": "PROVISORIO hasta confirmar con Mercado Pago. Precio por transferencia = fórmula base. Precio con tarjeta = transferencia × (1 + cardSurcharge): cubre la comisión de Mercado Pago y el costo de las cuotas sin interés, que paga el vendedor.",
+    "maxInstallments": 6,
+    "cardSurcharge": 0.08
+  },
   "components": {
     "opsI5": { "pn": "06190037", "model": "OPS W021 Z", "usd": 822.5625, "cpu": "Intel Core i5-12400", "ram": "8 GB DDR4", "ssd": "256 GB SSD" },
     "opsI7": { "pn": "06190034", "model": "OPS W022 Z", "usd": 1625.0625, "cpu": "Intel Core i7-12700", "ram": "16 GB DDR4", "ssd": "512 GB SSD" },
@@ -14,7 +19,6 @@
   },
   "screens": {
     "ideahub-s3": { "ops": "opsI7", "sizes": { "65": { "pn": "55151285", "usd": 2945.175 }, "75": { "pn": "55151286", "usd": 4025.875 }, "86": { "pn": "55151287", "usd": 5376.75 } } },
-    "ideahub-s2": { "ops": "opsI7", "sizes": { "65": { "pn": "55150650", "usd": 3109.6875 }, "75": { "pn": "55150651", "usd": 3985.75 }, "86": { "pn": "55150652", "usd": 5323.25 } } },
     "ideahub-b3": { "ops": "opsI7", "sizes": { "65": { "pn": "55150937", "usd": 2404.825 }, "75": { "pn": "55150938", "usd": 3183.25 }, "86": { "pn": "55150939", "usd": 4520.75 } } },
     "ideahub-board3pro": { "ops": "opsI5", "sizes": { "65": { "pn": "55151106", "usd": 1564.875 }, "75": { "pn": "55151107", "usd": 1872.5 }, "86": { "pn": "55151108", "usd": 2340.625 } } }
   }

@@ -5,6 +5,7 @@ import { CheckCircle2, MessageCircle, X } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { site, whatsappHref } from "@/config/site";
 import { quoteList, useQuoteList } from "@/lib/commerce/quote-list";
+import { startCheckout } from "@/lib/checkout";
 import { submitLead, type LeadForm } from "@/lib/leads";
 import { track } from "@/lib/tracking";
 import type { Product } from "@/lib/data";
@@ -22,6 +23,8 @@ type Props = {
   campaign?: string;
   /** En /embed/cotizar el título lo pone la página que lo incrusta. */
   embedded?: boolean;
+  /** Cuotas sin interés máximas (pricing.json). */
+  installments?: number;
 };
 
 type Status =
@@ -29,7 +32,11 @@ type Status =
   | { kind: "sending" }
   | { kind: "sent"; partner: string }
   | { kind: "mailto"; partner: string }
+  | { kind: "redirecting" }
+  | { kind: "unavailable" }
   | { kind: "error" };
+
+type PayMethod = "card" | "transfer";
 
 const EMPTY: LeadForm = {
   name: "",
@@ -37,6 +44,8 @@ const EMPTY: LeadForm = {
   role: "",
   email: "",
   phone: "",
+  address: "",
+  payment: "",
   country: "CL",
   city: "",
   model: "",
@@ -47,6 +56,8 @@ const EMPTY: LeadForm = {
 };
 
 const REQUIRED: (keyof LeadForm)[] = ["name", "email", "country", "city", "consent"];
+/** Con equipos en el pedido también se necesita a dónde despachar. */
+const REQUIRED_ORDER: (keyof LeadForm)[] = ["name", "email", "phone", "address", "city", "consent"];
 
 function Field({
   label,
@@ -82,12 +93,15 @@ function Field({
 const inputClass =
   "h-12 w-full rounded-xl border border-input bg-paper px-4 text-base text-text placeholder:text-stone/80 transition-[border-color,box-shadow] duration-150 focus:border-bronze focus:ring-2 focus:ring-bronze/25 focus:outline-none aria-[invalid=true]:border-destructive";
 
-export function QuoteForm({ t, countries, products, forcedPartner, campaign, embedded }: Props) {
+export function QuoteForm({ t, countries, products, forcedPartner, campaign, embedded, installments = 6 }: Props) {
   const id = useId();
   const items = useQuoteList();
   const [form, setForm] = useState<LeadForm>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof LeadForm, string>>>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [pay, setPay] = useState<PayMethod>("card");
+  const isOrder = items.length > 0;
+  const total = (m: PayMethod) => items.reduce((n, i) => n + (i.price ? i.price[m] * i.quantity : 0), 0);
   const wa = whatsappHref("Hola, quiero cotizar pantallas Huawei IdeaHub.");
 
   const set = <K extends keyof LeadForm>(key: K, value: LeadForm[K]) => {
@@ -97,7 +111,7 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
 
   const validate = () => {
     const next: typeof errors = {};
-    for (const k of REQUIRED) if (!form[k]) next[k] = t.required;
+    for (const k of isOrder ? REQUIRED_ORDER : REQUIRED) if (!form[k]) next[k] = t.required;
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = t.invalidEmail;
     setErrors(next);
     const first = Object.keys(next)[0];
@@ -109,7 +123,27 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
     e.preventDefault();
     if (!validate()) return;
     setStatus({ kind: "sending" });
-    const result = await submitLead(form, items, { forcedPartner, campaign });
+    if (isOrder && pay === "card") {
+      track("begin_checkout", { value: total("card"), currency: "CLP", items: items.length, payment: "mercadopago" });
+      const res = await startCheckout(items, {
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        address: form.address,
+        city: form.city,
+        message: form.message,
+      });
+      if (res.ok) {
+        setStatus({ kind: "redirecting" });
+        window.location.href = res.url;
+      } else {
+        setStatus({ kind: res.reason === "unavailable" ? "unavailable" : "error" });
+        if (res.reason === "unavailable") setPay("transfer");
+      }
+      return;
+    }
+    const payment = isOrder ? `Transferencia · total ${clp(total("transfer"))} IVA incluido` : "Consulta";
+    const result = await submitLead({ ...form, payment }, items, { forcedPartner, campaign });
     const leadParams = {
       partner: result.partner.slug,
       items: items.length,
@@ -196,7 +230,7 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                         <span className="tabular-nums">
                           {i.quantity} × {i.name} {i.inches}″{i.mount ? ` ${t.mounts[i.mount]}` : ""}{" "}
                           <span className="text-stone">({i.model})</span>
-                          {i.priceClp ? <span className="ml-2 text-text/80">{clp(i.priceClp * i.quantity)}</span> : null}
+                          {i.price ? <span className="ml-2 text-text/80">{clp(i.price[pay] * i.quantity)}</span> : null}
                         </span>
                         <button
                           type="button"
@@ -222,7 +256,7 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                 <Field label={t.fields.email} required error={errors.email} htmlFor={fid("email")}>
                   <input {...aria("email")} name="email" type="email" spellCheck={false} autoComplete="email" inputMode="email" value={form.email} onChange={(e) => set("email", e.target.value)} className={inputClass} />
                 </Field>
-                <Field label={t.fields.phone} htmlFor={fid("phone")}>
+                <Field label={t.fields.phone} required={isOrder} error={errors.phone} htmlFor={fid("phone")}>
                   <input {...aria("phone")} name="phone" type="tel" autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} className={inputClass} />
                 </Field>
                 <Field label={t.fields.country} required error={errors.country} htmlFor={fid("country")}>
@@ -237,6 +271,20 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                 <Field label={t.fields.city} required error={errors.city} htmlFor={fid("city")}>
                   <input {...aria("city")} name="city" autoComplete="address-level2" value={form.city} onChange={(e) => set("city", e.target.value)} className={inputClass} />
                 </Field>
+                {isOrder && (
+                  <Field label={t.fields.address} required error={errors.address} htmlFor={fid("address")} className="sm:col-span-2">
+                    <input
+                      {...aria("address")}
+                      name="address"
+                      autoComplete="street-address"
+                      placeholder={t.fields.addressPlaceholder}
+                      value={form.address}
+                      onChange={(e) => set("address", e.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                )}
+                {!isOrder && (
                 <Field label={t.fields.model} htmlFor={fid("model")} className="sm:col-span-2">
                   <select {...aria("model")} name="model" value={form.model} onChange={(e) => set("model", e.target.value)} className={inputClass}>
                     <option value="">{t.modelUnsure}</option>
@@ -247,6 +295,7 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                     ))}
                   </select>
                 </Field>
+                )}
                 <Field label={t.fields.message} htmlFor={fid("message")} className="sm:col-span-2">
                   <textarea
                     {...aria("message")} name="message"
@@ -258,6 +307,35 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                   />
                 </Field>
               </div>
+
+              {isOrder && (
+                <fieldset className="mt-8">
+                  <legend className="text-sm font-medium text-text">{t.pay.label}</legend>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    {(["card", "transfer"] as const).map((m) => (
+                      <label key={m} className="relative block cursor-pointer">
+                        <input
+                          type="radio"
+                          name="payment"
+                          value={m}
+                          checked={pay === m}
+                          onChange={() => setPay(m)}
+                          className="peer sr-only"
+                        />
+                        <span className="flex h-full flex-col gap-1 rounded-2xl p-4 ring-1 ring-input transition-[box-shadow] duration-150 peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze">
+                          <span className="text-sm font-medium text-text">{m === "card" ? t.pay.card : t.pay.transfer}</span>
+                          <span className="text-xs text-stone">
+                            {m === "card" ? t.pay.cardDetail.replace("{n}", String(installments)) : t.pay.transferDetail}
+                          </span>
+                          <span className="mt-2 text-lg tabular-nums text-text">
+                            {t.pay.total} {clp(total(m))}
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
 
               <div className="mt-6 flex flex-col gap-3">
                 <label className="flex items-start gap-3 text-sm text-text/80">
@@ -294,9 +372,26 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button type="submit" disabled={status.kind === "sending"} className="btn btn-champagne h-12 px-8 text-[1.0625rem]">
-                  {status.kind === "sending" ? t.sending : t.submit}
+                <button
+                  type="submit"
+                  disabled={status.kind === "sending" || status.kind === "redirecting"}
+                  className="btn btn-champagne h-12 px-8 text-[1.0625rem]"
+                >
+                  {status.kind === "sending"
+                    ? t.sending
+                    : status.kind === "redirecting"
+                      ? t.pay.redirecting
+                      : !isOrder
+                        ? t.submit
+                        : pay === "card"
+                          ? t.pay.submitCard
+                          : t.pay.submitTransfer}
                 </button>
+                {status.kind === "unavailable" && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {t.pay.unavailable}
+                  </p>
+                )}
                 {status.kind === "error" && (
                   <p role="alert" className="text-sm text-destructive">
                     <strong>{t.errorTitle}</strong> {t.errorBody}

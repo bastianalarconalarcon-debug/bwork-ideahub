@@ -139,6 +139,34 @@ Repite con `scale=720:-2` (y recorte vertical si quieres) para `mobile/`. Despu�
 
 ---
 
+## Precios y pagos con Mercado Pago
+
+**Precios.** Los costos de distribuidor (USD) están en `src/data/pricing.json`, junto al dólar, el margen, el IVA y el redondeo. El precio se calcula al compilar (`src/lib/pricing.ts`) y en el servidor de pagos; nunca llega al navegador. Hay dos precios por bundle:
+
+- **Transferencia:** costo × (1 + margen) × 1,19 × dólar, redondeado hacia arriba.
+- **Tarjeta (Mercado Pago):** transferencia × (1 + `payment.cardSurcharge`). Ese recargo cubre la comisión de Mercado Pago y las cuotas sin interés, que paga el vendedor. **Hoy es 8 % provisorio:** ajústalo al costo real de tu cuenta.
+
+**Cómo funciona el pago.** `worker/index.ts` atiende `/api/*` en Cloudflare; el resto del sitio sigue siendo estático.
+
+- `POST /api/checkout` recalcula los precios, crea la preferencia de Checkout Pro (hasta `payment.maxInstallments` cuotas) y devuelve la URL de pago.
+- Mercado Pago devuelve al cliente a `/pedido/` (aprobado, pendiente o rechazado).
+- `POST /api/mp/webhook` recibe los avisos de pago y los deja en los logs del worker (Cloudflare › Workers › bwork-ideahub › Logs).
+
+**Activar los cobros (una vez):**
+
+1. En tu cuenta de Mercado Pago (vendedor), crea una aplicación en *Tus integraciones* y copia el **Access Token**.
+2. En el panel de Mercado Pago, activa las **cuotas sin interés** para tu cuenta (el costo lo pagas tú: ajusta `cardSurcharge`).
+3. Guarda la clave como secreto en Cloudflare (no va en el repositorio):
+   ```bash
+   npx wrangler secret put MP_ACCESS_TOKEN
+   ```
+   Prueba primero con credenciales de prueba y luego cambia a las de producción con el mismo comando.
+4. Opcional: `npx wrangler secret put SITE_URL` con el dominio definitivo, para los retornos de pago.
+
+Sin `MP_ACCESS_TOKEN`, el botón de Mercado Pago avisa que no está disponible y ofrece pagar por transferencia.
+
+Para probar el worker en tu computador: crea `site/.dev.vars` (ignorado por Git) con `MP_ACCESS_TOKEN=...` y corre `npm run build && npx wrangler dev`.
+
 ## Shopify o Stripe (opcional)
 
 El flujo principal es cotización (`NEXT_PUBLIC_COMMERCE=quote`): los equipos se agregan a una lista que viaja con el formulario.

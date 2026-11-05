@@ -15,7 +15,7 @@ import { Nav } from "@/components/site/Nav";
 import { site } from "@/config/site";
 import { products as rawProducts, socialProof, type LandingOverrides } from "@/lib/data";
 import { clp } from "@/lib/money";
-import { priceProduct } from "@/lib/pricing";
+import { maxInstallments, priceProduct } from "@/lib/pricing";
 import { getDictionary } from "@/i18n";
 
 /** La página completa. /, /p/[partner] y /c/[campana] la reutilizan con distintos textos. */
@@ -53,8 +53,8 @@ export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }
               offers: {
                 "@type": "AggregateOffer",
                 priceCurrency: "CLP",
-                lowPrice: p.bundle.from,
-                highPrice: Math.max(...Object.values(p.bundle.prices).flatMap((m) => [m.stand, m.wall])),
+                lowPrice: Math.min(...Object.values(p.bundle.prices).flatMap((m) => [m.stand.transfer, m.wall.transfer])),
+                highPrice: Math.max(...Object.values(p.bundle.prices).flatMap((m) => [m.stand.card, m.wall.card])),
                 offerCount: Object.keys(p.bundle.prices).length * 2,
                 seller: { "@id": `${site.url}/#org` },
               },
@@ -89,7 +89,7 @@ export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }
           <Rooms t={t.rooms} />
         </Suspense>
         <Suspense>
-          <Lineup products={products} t={t.lineup} highlight={overrides.product} />
+          <Lineup products={products} t={t.lineup} highlight={overrides.product} installments={maxInstallments} />
         </Suspense>
         <Suspense>
           <Specs products={products} t={t.specs} />
@@ -107,6 +107,7 @@ export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }
             products={products}
             forcedPartner={overrides.partner}
             campaign={overrides.campaign}
+            installments={maxInstallments}
           />
         </Suspense>
       </main>

@@ -1,45 +1,59 @@
-// Precios del bundle en pesos chilenos, calculados al compilar desde los costos de pricing.json.
-// SOLO SERVIDOR: impórtalo en componentes de servidor (LandingPage). Si un componente "use client"
-// lo importara, los costos de distribuidor quedarían dentro del JavaScript público.
-import pricing from "@/data/pricing.json";
-import type { Product } from "@/lib/data";
-
-import type { Mount } from "@/lib/commerce/types";
+// Precios del bundle en pesos chilenos, calculados desde los costos de pricing.json.
+// SOLO SERVIDOR: lo usan LandingPage (al compilar) y el worker de pagos (worker/index.ts).
+// Si un componente "use client" lo importara, los costos de distribuidor quedarían en el JavaScript público.
+// Imports relativos a propósito: el worker se compila sin los alias "@/" de Next.
+import pricing from "../data/pricing.json";
+import productsData from "../data/products.json";
+import type { Mount } from "./commerce/types";
 
 export type { Mount };
+
+type Product = (typeof productsData.products)[number];
 type OpsKey = "opsI5" | "opsI7";
 
+/** Precio final con IVA, ya redondeado: con tarjeta (cuotas sin interés) y por transferencia. */
+export type Price = { card: number; transfer: number };
+
 export type Bundle = {
-  /** p. ej. "Intel Core i7-12700, 16 GB DDR4, 512 GB SSD" */
   ops: { model: string; cpu: string; ram: string; ssd: string };
-  /** Precio final por pulgadas y montaje, con IVA, ya redondeado. */
-  prices: Record<string, Record<Mount, number>>;
+  /** prices[pulgadas][montaje] */
+  prices: Record<string, Record<Mount, Price>>;
+  /** Precio con tarjeta más bajo del modelo (para el "desde"). */
   from: number;
 };
 
 export type PricedProduct = Product & { bundle: Bundle };
 
-const { usdToClp, margin, iva, roundUpTo, components: c } = pricing;
+const { usdToClp, margin, iva, roundUpTo, payment, components: c } = pricing;
+export const maxInstallments = payment.maxInstallments;
 
-/** Costo USD → precio final CLP: margen, IVA, dólar y redondeo hacia arriba. */
-export function finalClp(usd: number) {
-  const clp = usd * (1 + margin) * (1 + iva) * usdToClp;
-  return Math.ceil(clp / roundUpTo) * roundUpTo;
+const roundUp = (n: number) => Math.ceil(n / roundUpTo) * roundUpTo;
+
+/** Costo USD → precio final CLP. */
+export function finalPrice(usd: number): Price {
+  const transfer = roundUp(usd * (1 + margin) * (1 + iva) * usdToClp);
+  return { transfer, card: roundUp(transfer * (1 + payment.cardSurcharge)) };
+}
+
+/** Precio de un bundle concreto; undefined si no existe esa combinación. */
+export function bundlePrice(productId: string, inches: number, mount: Mount): Price | undefined {
+  const screen = pricing.screens[productId as keyof typeof pricing.screens];
+  const cost = screen?.sizes[String(inches) as keyof typeof screen.sizes];
+  if (!screen || !cost) return undefined;
+  const ops = c[screen.ops as OpsKey];
+  return finalPrice(cost.usd + ops.usd + c.controller.usd + c.keyTypeC.usd + c[mount].usd);
 }
 
 export function priceProduct(p: Product): PricedProduct {
   const screen = pricing.screens[p.id as keyof typeof pricing.screens];
   if (!screen) throw new Error(`Falta el precio de ${p.id} en pricing.json`);
   const ops = c[screen.ops as OpsKey];
-  const base = ops.usd + c.controller.usd + c.keyTypeC.usd;
   const prices: Bundle["prices"] = {};
   for (const s of p.sizes) {
-    const cost = screen.sizes[String(s.inches) as keyof typeof screen.sizes];
-    if (!cost) throw new Error(`Falta el precio de ${p.id} ${s.inches}″ en pricing.json`);
-    prices[s.inches] = {
-      stand: finalClp(cost.usd + base + c.stand.usd),
-      wall: finalClp(cost.usd + base + c.wall.usd),
-    };
+    const stand = bundlePrice(p.id, s.inches, "stand");
+    const wall = bundlePrice(p.id, s.inches, "wall");
+    if (!stand || !wall) throw new Error(`Falta el precio de ${p.id} ${s.inches}″ en pricing.json`);
+    prices[s.inches] = { stand, wall };
   }
   const opsSpec = {
     group: "Computador Windows (OPS incluido)",
@@ -62,7 +76,7 @@ export function priceProduct(p: Product): PricedProduct {
     bundle: {
       ops: { model: ops.model, cpu: ops.cpu, ram: ops.ram, ssd: ops.ssd },
       prices,
-      from: Math.min(...Object.values(prices).flatMap((m) => [m.stand, m.wall])),
+      from: Math.min(...Object.values(prices).flatMap((m) => [m.stand.card, m.wall.card])),
     },
   };
 }

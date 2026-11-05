@@ -24,6 +24,11 @@ export default function Privacy() {
           con el partner Huawei asignado a tu ciudad, que es quien te contactará.
         </p>
         <p>
+          Si compras, también recibimos la dirección de despacho y tu teléfono para coordinar la entrega. Los pagos con
+          tarjeta los procesa Mercado Pago: {site.name} no ve ni guarda los datos de tu tarjeta. Mercado Pago nos informa
+          el estado del pago, el monto y las cuotas.
+        </p>
+        <p>
           Guardamos también desde qué campaña llegaste (parámetros UTM) para saber qué anuncios funcionan. Esa
           información viaja junto a tu cotización.
         </p>

@@ -1,5 +1,5 @@
 {
-  "_nota": "Datos tomados de las fichas oficiales Huawei: ideahub-b3.pdf (rev. abril 2024) e ideahub-board3pro.pdf (rev. octubre 2024). Todo lo que diga TODO_VERIFICAR no está en esas fichas y debe completarse antes de publicar. price_reference: null oculta el precio. IdeaHub S2: ficha de abril 2023. IdeaHub S3: ficha de junio 2025. Los precios no van en este archivo.",
+  "_nota": "Datos tomados de las fichas oficiales Huawei: ideahub-b3.pdf (rev. abril 2024) e ideahub-board3pro.pdf (rev. octubre 2024). Todo lo que diga TODO_VERIFICAR no está en esas fichas y debe completarse antes de publicar. price_reference: null oculta el precio. IdeaHub S3: ficha de junio 2025. Los precios no van en este archivo.",
   "products": [
     {
       "id": "ideahub-s3",
@@ -30,37 +30,6 @@
         { "group": "Conectividad", "items": [["Wi-Fi", "Wi-Fi 6, 2,4 GHz + 5 GHz"], ["NFC y Bluetooth", "Sí"], ["Puertos frontales", "1× USB-C, 2× USB 3.0"], ["Puertos laterales", "2× HDMI IN, 1× HDMI OUT, 1× Line-in 3,5 mm, 1× Line-out 3,5 mm, 1× USB 3.0, 1× USB-C (carga rápida 65 W), 1× HD-AI, 1× RJ45 (10/100/1000 Mbit/s), 1× TOUCH, 1× COM"]] },
         { "group": "Sistema", "items": [["CPU", "8 núcleos"], ["RAM", "8 GB"], ["Almacenamiento", "128 GB"], ["Sistema operativo", "HarmonyOS; Windows con el módulo OPS"], ["Vida útil (MTBF)", "> 100.000 horas"]] },
         { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "Pedestal con ruedas, soporte de muro, IdeaShare Key, control Smart Control 2.0"]] }
-      ]
-    },
-    {
-      "id": "ideahub-s2",
-      "name": "IdeaHub S2",
-      "fullName": "Huawei IdeaHub S2",
-      "bestFor": "Para reunirte en grande",
-      "summary": "Cámara 4K, sonido estéreo 3D de 40 W y captación de voz a 12 metros, en una pantalla táctil con pizarra.",
-      "image": "/assets/products/s2-front.webp",
-      "imageWidth": 1660,
-      "imageHeight": 1061,
-      "datasheet": { "file": "/datasheets/ideahub-s2.pdf", "revision": "abril 2023" },
-      "price_reference": null,
-      "currency": "CLP",
-      "partner_skus": { "bwork": "TODO_VERIFICAR" },
-      "stripe_payment_link": null,
-      "shopify_variant_ids": {},
-      "sizes": [
-        { "inches": 65, "model": "IHS2-65SA", "dimensions_mm": "947,5 × 1484,5 × 91,6", "package_mm": "1050 × 1650 × 220", "net_weight_kg": "35,5", "gross_weight_kg": "43,0" },
-        { "inches": 75, "model": "IHS2-75SA", "dimensions_mm": "1071,9 × 1705,7 × 91,8", "package_mm": "1170 × 1900 × 220", "net_weight_kg": "47,0", "gross_weight_kg": "57,0" },
-        { "inches": 86, "model": "IHS2-86SA", "dimensions_mm": "1212,0 × 1953,0 × 91,8", "package_mm": "1300 × 2090 × 250", "net_weight_kg": "62,0", "gross_weight_kg": "73,5" }
-      ],
-      "specs": [
-        { "group": "Pantalla", "items": [["Resolución", "4K (3840 × 2160)"], ["Retroiluminación", "D-LED"], ["Laminación", "Sin espacio entre vidrio y panel (zero-gap bonding)"], ["Certificaciones", "Antiluz azul óptica; TÜV Rheinland baja luz azul"]] },
-        { "group": "Cámara", "items": [["Resolución", "4K"], ["Nitidez", "1800 líneas"], ["Ángulo horizontal", "80°"], ["Distorsión TV", "< 2 %"], ["Tapa de lente", "Sí"], ["Funciones", "Encuadre automático y seguimiento inteligente"]] },
-        { "group": "Audio", "items": [["Alcance de captación", "12 m"], ["Ángulo de captación", "180°"], ["Procesamiento", "Localización de la voz, cancelación de eco, control automático de ganancia y de-reverberación"], ["Parlantes", "4, estéreo 3D"], ["Potencia total", "40 W"], ["Presión sonora máxima", "95 dB"], ["Respuesta de frecuencia", "100 Hz a 20 kHz"]] },
-        { "group": "Reuniones", "items": [["Apps nativas", "Huawei Cloud Meeting y conferencia local"], ["Rendimiento nativo", "1080p a 30 fps + contenido 1080p a 30 fps o 4K a 8 fps"], ["BYOM", "Sí"]] },
-        { "group": "Escritura", "items": [["Latencia", "16 ms"], ["Distancia de detección táctil", "≤ 2 mm"], ["Reconocimiento inteligente", "Texto y 11 tipos de figuras"]] },
-        { "group": "Conectividad", "items": [["Wi-Fi", "Wi-Fi 6, 2,4 GHz + 5 GHz"], ["NFC", "Sí"], ["Video", "1× HDMI IN (hasta 4K), 1× HDMI OUT (hasta 4K)"], ["Audio", "1× Line-in 3,5 mm, 1× HD-AI, 1× Line-out 3,5 mm"], ["Otros puertos", "3× USB-A 3.0, 1× USB-C, 1× RJ45 (10/100/1000 Mbit/s)"]] },
-        { "group": "Sistema", "items": [["CPU", "8 núcleos"], ["RAM", "8 GB"], ["Almacenamiento", "64 GB"], ["Sistema operativo", "HarmonyOS; Windows con el módulo OPS"]] },
-        { "group": "En la caja y opcionales", "items": [["Incluye", "Equipo, 2 lápices, cable de poder"], ["Opcional", "Pedestal con ruedas, soporte de muro, IdeaShare Key, OPS"]] }
       ]
     },
     {

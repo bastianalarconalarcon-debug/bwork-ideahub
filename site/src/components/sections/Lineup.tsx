@@ -58,7 +58,17 @@ function Choice<T extends string | number>({
   );
 }
 
-function ProductCard({ product, t, highlight }: { product: PricedProduct; t: Dictionary["lineup"]; highlight: boolean }) {
+function ProductCard({
+  product,
+  t,
+  highlight,
+  installments,
+}: {
+  product: PricedProduct;
+  t: Dictionary["lineup"];
+  highlight: boolean;
+  installments: number;
+}) {
   const [inches, setInches] = useState(product.sizes[product.sizes.length - 1].inches);
   const [mount, setMount] = useState<Mount>("stand");
   const [added, setAdded] = useState(false);
@@ -92,18 +102,21 @@ function ProductCard({ product, t, highlight }: { product: PricedProduct; t: Dic
   }, [added]);
 
   const add = async () => {
-    const item = { productId: product.id, name: product.name, inches, model: size.model, mount, priceClp: price };
+    const item = { productId: product.id, name: product.name, inches, model: size.model, mount, price };
     track("add_to_quote", {
       item_id: product.id,
       item_name: product.name,
       size: String(inches),
       mount,
-      value: price,
+      value: price.card,
       currency: "CLP",
     });
     if (commerce.id === "quote") {
       quoteList.add(item);
       setAdded(true);
+      // "Comprar" lleva al pedido. Sin animación de scroll si el sistema pide reducir movimiento.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => document.getElementById("cotizar")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 450);
       return;
     }
     const result = await commerce.checkout([{ ...item, quantity: 1 }]);
@@ -130,7 +143,9 @@ function ProductCard({ product, t, highlight }: { product: PricedProduct; t: Dic
         className="aspect-[16/10] w-full object-contain p-6 md:p-8"
       />
       <div className="flex flex-1 flex-col p-6 pt-0 md:p-8 md:pt-0">
-        <p className="text-eyebrow text-bronze">{product.bestFor}</p>
+        <p className="text-eyebrow text-bronze">
+          {product.bestFor} · {t.bundle}
+        </p>
         <h3 className="mt-2 text-title">{product.name}</h3>
         <p className="mt-3 text-text/75">{product.summary}</p>
 
@@ -154,13 +169,17 @@ function ProductCard({ product, t, highlight }: { product: PricedProduct; t: Dic
         </div>
 
         <div className="mt-7 border-t border-line pt-6">
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-title tabular-nums" aria-live="polite">
-              {clp(price)}
-            </span>
-            <span className="text-sm text-stone">{t.vat}</span>
-          </p>
-          <p className="mt-1 text-xs text-stone tabular-nums">
+          <div aria-live="polite">
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-title tabular-nums">{clp(price.card)}</span>
+              <span className="text-sm text-stone">{t.vat}</span>
+            </p>
+            <p className="mt-1 text-sm text-text/80 tabular-nums">
+              {t.installments.replace("{n}", String(installments)).replace("{cuota}", clp(Math.ceil(price.card / installments)))}
+            </p>
+            <p className="text-sm text-bronze tabular-nums">{t.transfer.replace("{precio}", clp(price.transfer))}</p>
+          </div>
+          <p className="mt-3 text-xs text-stone tabular-nums">
             {size.model} · {t.mountNotes[mount]}
           </p>
           <p className="mt-4 text-sm text-text/75">
@@ -204,15 +223,25 @@ function ProductCard({ product, t, highlight }: { product: PricedProduct; t: Dic
   );
 }
 
-export function Lineup({ products, t, highlight }: { products: PricedProduct[]; t: Dictionary["lineup"]; highlight?: string }) {
+export function Lineup({
+  products,
+  t,
+  highlight,
+  installments,
+}: {
+  products: PricedProduct[];
+  t: Dictionary["lineup"];
+  highlight?: string;
+  installments: number;
+}) {
   return (
     <section id="modelos" className="bg-pearl py-24 md:py-36">
       <div className="container-page">
         <SectionHeader eyebrow={t.eyebrow} title={t.title} />
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {products.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.06} className="h-full">
-              <ProductCard product={p} t={t} highlight={highlight === p.id} />
+            <Reveal key={p.id} delay={i * 0.06} className="h-full">
+              <ProductCard product={p} t={t} highlight={highlight === p.id} installments={installments} />
             </Reveal>
           ))}
         </div>

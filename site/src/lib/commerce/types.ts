@@ -9,8 +9,8 @@ export type CartItem = {
   quantity: number;
   /** Montaje elegido (bundles). */
   mount?: Mount;
-  /** Precio final del bundle en CLP con IVA, tal como se mostró. */
-  priceClp?: number;
+  /** Precio final del bundle en CLP con IVA, tal como se mostró (el servidor lo recalcula al pagar). */
+  price?: { card: number; transfer: number };
 };
 
 export type CheckoutResult =

@@ -1,12 +1,17 @@
-// Cloudflare (Workers con assets estáticos, ex Pages). Publicar: npm run build && npx wrangler deploy
+// Cloudflare (Workers con assets estáticos). Publicar: npm run build && npx wrangler deploy
 // La configuración vive fuera de out/ para que no se publique como archivo.
+// worker/index.ts atiende solo /api/* (pagos con Mercado Pago); todo lo demás es el sitio estático.
+// Secreto necesario para cobrar: npx wrangler secret put MP_ACCESS_TOKEN
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bwork-ideahub",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-10-23",
   "observability": { "enabled": true },
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }

@@ -21,6 +21,8 @@ export type LeadForm = {
   role: string;
   email: string;
   phone: string;
+  address: string;
+  payment: string;
   country: string;
   city: string;
   model: string;
@@ -107,7 +109,7 @@ function summary(lead: LeadPayload) {
     ? lead.items
         .map((i) => {
           const mount = i.mount === "wall" ? ", soporte de muro" : i.mount === "stand" ? ", pedestal con ruedas" : "";
-          const price = i.priceClp ? ` · ${clp(i.priceClp * i.quantity)} IVA incluido` : "";
+          const price = i.price ? ` · ${clp(i.price.transfer * i.quantity)} por transferencia / ${clp(i.price.card * i.quantity)} con tarjeta` : "";
           return `- ${i.quantity} × ${i.name} ${i.inches}" (${i.model}${mount})${price}`;
         })
         .join("\n")
@@ -121,7 +123,9 @@ function summary(lead: LeadPayload) {
     ...(lead.role ? [`Cargo: ${lead.role}`] : []),
     `Correo: ${lead.email}`,
     `Teléfono: ${lead.phone}`,
+    ...(lead.address ? [`Despacho: ${lead.address}`] : []),
     `Ubicación: ${lead.city}, ${lead.country}`,
+    ...(lead.payment ? [`Pago: ${lead.payment}`] : []),
     "",
     "Equipos:",
     items,

@@ -22,6 +22,8 @@ export type EventName =
   | "view_item"
   | "add_to_quote"
   | "generate_lead"
+  | "begin_checkout"
+  | "purchase"
   | "click_whatsapp"
   | "click_demo"
   | "scroll_sequence_complete";
@@ -40,12 +42,16 @@ const META: Partial<Record<EventName, string>> = {
   view_item: "ViewContent",
   add_to_quote: "AddToCart",
   generate_lead: "Lead",
+  begin_checkout: "InitiateCheckout",
+  purchase: "Purchase",
   click_whatsapp: "Contact",
 };
 const TIKTOK: Partial<Record<EventName, string>> = {
   view_item: "ViewContent",
   add_to_quote: "AddToCart",
   generate_lead: "SubmitForm",
+  begin_checkout: "InitiateCheckout",
+  purchase: "CompletePayment",
   click_whatsapp: "Contact",
 };
 
