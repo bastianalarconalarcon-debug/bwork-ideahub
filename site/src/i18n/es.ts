@@ -114,7 +114,7 @@ const es = {
     installments: "Hasta {n} cuotas sin interés de {cuota}",
     transfer: "o {precio} pagando por transferencia",
     includes: "Incluye",
-    includesItems: ["Windows 11 con OPS {ops}", "IdeaHub Controller", "IdeaShare Key USB-C", "Despacho"],
+    includesItems: ["Windows 11 con OPS {ops}", "IdeaHub Controller", "IdeaShare Key USB-C", "Despacho en Santiago"],
     addToQuote: "Comprar",
     added: "Agregado",
     datasheet: "Ficha técnica (PDF)",
@@ -177,7 +177,7 @@ const es = {
     items: [
       {
         q: "¿Qué incluye el precio?",
-        a: "Es un bundle completo: la pantalla, el módulo OPS con Windows 11, el IdeaHub Controller, la IdeaShare Key USB-C, el montaje que elijas y el despacho. Con pedestal llega armada y lista para usar, sin costo extra. La instalación en muro es un adicional que se cotiza aparte y, si quieres, capacitamos a tu equipo.",
+        a: "Es un bundle completo: la pantalla, el módulo OPS con Windows 11, el IdeaHub Controller, la IdeaShare Key USB-C, el montaje que elijas y el despacho en Santiago (por ahora no despachamos a regiones). Con pedestal llega armada y lista para usar, sin costo extra. La instalación en muro es un adicional que se cotiza aparte y, si quieres, capacitamos a tu equipo.",
       },
       {
         q: "¿Qué modelo elijo?",
@@ -205,7 +205,7 @@ const es = {
   quote: {
     eyebrow: "Tu pedido",
     title: "Finaliza tu compra.",
-    body: "Revisa tu selección, déjanos los datos de despacho y elige cómo pagar. Si aún no eliges un modelo, escríbenos y te ayudamos.",
+    body: "Revisa tu selección, déjanos los datos de despacho (solo Santiago) y elige cómo pagar. Si aún no eliges un modelo, escríbenos y te ayudamos.",
     listTitle: "Tu selección",
     mounts: { stand: "con pedestal", wall: "con soporte de muro" },
     listEmpty: "Aún no eliges un modelo. Puedes hacerlo aquí o en Modelos.",

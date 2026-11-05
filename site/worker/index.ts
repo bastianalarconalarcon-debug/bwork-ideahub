@@ -77,7 +77,7 @@ async function checkout(request: Request, env: Env): Promise<Response> {
     mpItems.push({
       id: `${it.productId}-${it.inches}-${it.mount}`,
       title: `${product.fullName} ${it.inches}" (${size.model})`,
-      description: `Bundle: pantalla, OPS con Windows 11, IdeaHub Controller, IdeaShare Key USB-C, ${MOUNT_LABEL[it.mount]} y despacho`,
+      description: `Bundle: pantalla, OPS con Windows 11, IdeaHub Controller, IdeaShare Key USB-C, ${MOUNT_LABEL[it.mount]} y despacho en Santiago`,
       category_id: "electronics",
       quantity: it.quantity,
       unit_price: price.card,
