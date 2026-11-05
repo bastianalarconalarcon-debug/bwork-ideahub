@@ -13,6 +13,7 @@ import { site } from "@/config/site";
 import { assignPartner, type Partner } from "@/lib/data";
 import type { CartItem } from "@/lib/commerce";
 import { getAttribution, type Attribution } from "@/lib/utm";
+import { clp } from "@/lib/money";
 
 export type LeadForm = {
   name: string;
@@ -103,7 +104,13 @@ async function sendHubspot(lead: LeadPayload) {
 
 function summary(lead: LeadPayload) {
   const items = lead.items.length
-    ? lead.items.map((i) => `- ${i.quantity} × ${i.name} ${i.inches}" (${i.model})`).join("\n")
+    ? lead.items
+        .map((i) => {
+          const mount = i.mount === "wall" ? ", soporte de muro" : i.mount === "stand" ? ", pedestal con ruedas" : "";
+          const price = i.priceClp ? ` · ${clp(i.priceClp * i.quantity)} IVA incluido` : "";
+          return `- ${i.quantity} × ${i.name} ${i.inches}" (${i.model}${mount})${price}`;
+        })
+        .join("\n")
     : `- ${lead.model || "Modelo por definir"}`;
   const utm = lead.attribution.last ?? lead.attribution.first;
   return [

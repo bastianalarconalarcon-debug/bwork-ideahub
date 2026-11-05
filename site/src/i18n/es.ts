@@ -9,11 +9,10 @@ const es = {
   },
 
   nav: {
-    b3: "IdeaHub B3",
-    board: "Board 3 Pro",
+    models: "Modelos",
     specs: "Especificaciones",
     faq: "Preguntas",
-    quote: "Agendar visita",
+    quote: "Cotizar",
     menu: "Abrir menú",
     close: "Cerrar menú",
     home: "inicio",
@@ -29,7 +28,7 @@ const es = {
     headline: "La oficina de tu casa.\nY de noche, el cine.",
     subheadline:
       "Una pantalla táctil 4K de hasta 86 pulgadas. De día trabajas en ella; de noche la llevas al living.",
-    primaryCta: "Agendar una visita",
+    primaryCta: "Ver modelos y precios",
     demoCta: "Agendar demo",
     whatsappCta: "Hablar por WhatsApp",
     scrollHint: "Desliza",
@@ -48,7 +47,7 @@ const es = {
       eyebrow: "Cámara y audio",
       title: "La cámara sigue a quien habla.",
       body: "Cámara 4K con encuadre automático: centra a quien está hablando y, si conversan dos, muestra a los dos. Seis micrófonos captan la voz hasta a 10 metros y cuatro parlantes suman 30 W.",
-      note: "Cámara integrada solo en IdeaHub B3. El Board 3 Pro usa una cámara externa.",
+      note: "Datos del IdeaHub B3. S3 y S2 también traen cámara; el Board 3 Pro usa una externa.",
     },
     {
       id: "pizarra",
@@ -67,8 +66,8 @@ const es = {
     {
       id: "soporte",
       eyebrow: "Instalación y soporte",
-      title: "Instalada, probada y con soporte local.",
-      body: "Vamos a tu oficina, definimos tamaño y montaje, la instalamos en muro o pedestal y le enseñamos a tu equipo a usarla. Si algo falla, nos llamas a nosotros.",
+      title: "Lista para usar, con soporte local.",
+      body: "Con pedestal llega lista: la enchufas y funciona. Si la quieres en el muro, la instalamos por un adicional, y si tu equipo lo necesita, lo capacitamos. Si algo falla, nos llamas a nosotros.",
       note: "",
     },
   ],
@@ -103,24 +102,21 @@ const es = {
   lineup: {
     eyebrow: "Modelos",
     title: "¿Cuál es para ti?",
-    sizes: "Tamaños",
     size: "Tamaño",
-    inches: "pulgadas",
+    mount: "Montaje",
+    mounts: { stand: "Pedestal con ruedas", wall: "Soporte de muro" },
+    mountNotes: {
+      stand: "Llega lista para usar: la enchufas y funciona.",
+      wall: "La instalación en muro se cotiza aparte.",
+    },
+    vat: "IVA incluido",
+    includes: "Incluye",
+    includesItems: ["Windows 11 con OPS {ops}", "IdeaHub Controller", "IdeaShare Key USB-C"],
     addToQuote: "Me interesa",
     added: "Anotado",
     datasheet: "Ficha técnica (PDF)",
-    ops: "Windows 11 con OPS i5 o i7 (opcional)",
-    compareTitle: "Comparar",
-    rows: {
-      camera: "Cámara",
-      meetings: "Videollamadas",
-      audio: "Audio",
-      projection: "Proyección",
-      wireless: "Inalámbrico",
-      security: "Seguridad",
-      writing: "Pizarra",
-    },
-    shared: "Los dos: pantalla 4K D-LED de 85 % NTSC, 8 núcleos, 8 GB de RAM y 64 GB, HarmonyOS, y versiones de 65, 75 y 86 pulgadas.",
+    priceNote:
+      "Precios en pesos chilenos, con IVA incluido. Pueden cambiar sin aviso; BWork confirma el valor final al responder tu solicitud.",
   },
 
   specs: {
@@ -177,38 +173,39 @@ const es = {
     title: "Preguntas frecuentes.",
     items: [
       {
-        q: "¿Sirve para ver películas?",
-        a: "Sí. Le conectas un Apple TV, un Chromecast o una consola a una de sus dos entradas HDMI. Trae cuatro parlantes que suman 30 W y una salida de audio para agregar una barra de sonido.",
+        q: "¿Qué incluye el precio?",
+        a: "La pantalla, el módulo OPS con Windows 11, el IdeaHub Controller, la IdeaShare Key USB-C y el montaje que elijas: pedestal con ruedas o soporte de muro. Con pedestal llega lista para usar. La instalación en muro se cotiza aparte y, si quieres, capacitamos a tu equipo.",
+      },
+      {
+        q: "¿Qué modelo elijo?",
+        a: "El S3 es el más completo: cámara doble 4K con zoom 5×, 24 micrófonos y sonido 3D de 70 W. El S2 y el B3 traen cámara 4K y van muy bien para videollamadas desde el estudio. El Board 3 Pro se enfoca en pizarra y proyección, y para videollamadas necesita una cámara externa.",
       },
       {
         q: "¿Puedo usar mis programas de Windows, como FL Studio?",
-        a: "Sí, con el módulo OPS: un computador con Windows 11 que va dentro de la pantalla, con Intel Core i5 o i7 de 12.ª generación, 16 GB de RAM y 512 GB SSD. Si prefieres tu notebook, lo conectas por USB-C o HDMI y lo manejas tocando la pantalla.",
+        a: "Sí. Todos se venden con el módulo OPS, un computador con Windows 11 que va dentro de la pantalla. S3, S2 y B3 traen Intel Core i7-12700, 16 GB de RAM y 512 GB SSD; el Board 3 Pro, Intel Core i5-12400, 8 GB y 256 GB SSD. También puedes conectar tu notebook por USB-C o HDMI y manejarlo tocando la pantalla.",
       },
       {
-        q: "¿Cuál es la diferencia entre el IdeaHub B3 y el Board 3 Pro?",
-        a: "El B3 trae cámara 4K, micrófonos y parlantes integrados: es el indicado si haces videollamadas. El Board 3 Pro se enfoca en pizarra y proyección, suma Miracast y seguridad CC EAL6+, y para videollamadas necesita una cámara externa.",
+        q: "¿Sirve para ver películas?",
+        a: "Sí. Le conectas un Apple TV, un Chromecast o una consola por HDMI y, si quieres más sonido, sumas una barra por la salida de audio. El S3 ya trae sonido 3D de 70 W con woofer.",
       },
       {
         q: "¿Se puede mover entre habitaciones?",
-        a: "Sí, con el pedestal con ruedas opcional. Ojo con el peso: la de 86 pulgadas pesa 63 kg, así que se mueve entre dos personas y por piso parejo. Si va fija, la montamos en el muro.",
-      },
-      {
-        q: "¿Mis visitas pueden proyectar sin la clave del Wi-Fi?",
-        a: "Sí. La pantalla crea su propia conexión directa, así que proyectan en 4K desde su teléfono o notebook sin entrar a la red de tu casa.",
+        a: "Sí, si eliges el pedestal con ruedas. Ojo con el peso: la de 86 pulgadas pesa entre 61 y 65 kg según el modelo, así que se mueve entre dos personas y por piso parejo.",
       },
       {
         q: "¿Cuánto cuesta?",
-        a: "Depende del modelo, el tamaño, el OPS y el montaje. Agenda una visita y te enviamos una propuesta con el detalle.",
+        a: "Desde {desde} con IVA incluido. Cada modelo muestra su precio según el tamaño y el montaje que elijas.",
       },
     ],
   },
 
   quote: {
-    eyebrow: "Visita",
-    title: "Agenda una visita.",
-    body: "Vamos a tu casa, vemos el espacio y te recomendamos tamaño, montaje y OPS. Después la instalamos y seguimos a cargo del soporte.",
+    eyebrow: "Cotización",
+    title: "Cotiza tu IdeaHub.",
+    body: "Elige modelo, tamaño y montaje, y te respondemos con la confirmación. Con pedestal llega lista para usar; si la quieres en el muro, cotizamos la instalación.",
     listTitle: "Tu selección",
-    listEmpty: "Aún no agregas equipos. Puedes elegirlos en el formulario o en Modelos.",
+    mounts: { stand: "con pedestal", wall: "con soporte de muro" },
+    listEmpty: "Aún no eliges un modelo. Puedes hacerlo aquí o en Modelos.",
     remove: "Quitar",
     fields: {
       name: "Nombre",
@@ -221,18 +218,18 @@ const es = {
       model: "Modelo de interés",
       rooms: "Cantidad de salas",
       message: "Mensaje",
-      messagePlaceholder: "Ej.: estudio de 4 × 3 m; también la quiero para ver películas en el living.",
+      messagePlaceholder: "Ej.: la quiero en el estudio y también para ver películas en el living.",
     },
     modelUnsure: "Aún no lo sé",
-    consent: "Acepto que BWork use estos datos para coordinar mi visita y responder mi solicitud.",
+    consent: "Acepto que BWork use estos datos para responder mi solicitud.",
     consentLink: "Cómo usamos tus datos",
     marketing: "Quiero recibir novedades de BWork (opcional).",
-    submit: "Agendar visita",
+    submit: "Enviar solicitud",
     sending: "Enviando…",
     required: "Obligatorio",
     invalidEmail: "Revisa el correo",
     successTitle: "Listo, la recibimos.",
-    successBody: "Te escribirá {partner} para coordinar la visita.",
+    successBody: "Te escribirá {partner} para confirmar tu pedido.",
     fallbackTitle: "Falta un paso.",
     fallbackBody:
       "Abrimos tu programa de correo con la cotización lista. Si no se abrió, escríbenos por WhatsApp.",
@@ -257,7 +254,7 @@ const es = {
     legal:
       "Huawei e IdeaHub son marcas registradas de Huawei Technologies Co., Ltd. BWork es partner autorizado Huawei y comercializa estos productos de forma independiente.",
     specsNote:
-      "Especificaciones según fichas técnicas Huawei (abril y octubre de 2024). Pueden variar según configuración y versión. Datos del módulo OPS entregados por Huawei.",
+      "Especificaciones según fichas técnicas Huawei (S2: abril 2023; B3: abril 2024; Board 3 Pro: octubre 2024; S3: junio 2025). Pueden variar según configuración y versión. Datos del módulo OPS entregados por Huawei.",
     privacy: "Privacidad",
     rights: "Todos los derechos reservados.",
   },

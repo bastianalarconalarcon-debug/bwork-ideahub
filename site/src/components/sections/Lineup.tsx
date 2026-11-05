@@ -8,19 +8,66 @@ import { SectionHeader } from "@/components/site/SectionHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { commerce } from "@/lib/commerce";
 import { quoteList } from "@/lib/commerce/quote-list";
+import type { Mount } from "@/lib/commerce/types";
+import { clp } from "@/lib/money";
+import type { PricedProduct } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
-import type { Product } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/i18n";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const MOUNTS: Mount[] = ["stand", "wall"];
 
-function ProductCard({ product, t, highlight }: { product: Product; t: Dictionary["lineup"]; highlight: boolean }) {
+/** Grupo de opciones tipo píldora (tamaño, montaje). Cambia al instante: se usa muchas veces, no se anima. */
+function Choice<T extends string | number>({
+  legend,
+  name,
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  legend: string;
+  name: string;
+  options: T[];
+  value: T;
+  onChange: (v: T) => void;
+  label: (v: T) => string;
+}) {
+  return (
+    <fieldset>
+      <legend className="text-sm text-stone">{legend}</legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o} className="relative">
+            <input
+              type="radio"
+              name={name}
+              value={o}
+              checked={o === value}
+              onChange={() => onChange(o)}
+              className="peer sr-only"
+            />
+            <span className="grid h-11 min-w-16 cursor-pointer place-items-center rounded-full px-4 text-sm tabular-nums ring-1 ring-input transition-colors duration-150 peer-checked:bg-ink peer-checked:text-bone peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze">
+              {label(o)}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function ProductCard({ product, t, highlight }: { product: PricedProduct; t: Dictionary["lineup"]; highlight: boolean }) {
   const [inches, setInches] = useState(product.sizes[product.sizes.length - 1].inches);
+  const [mount, setMount] = useState<Mount>("stand");
   const [added, setAdded] = useState(false);
   const [error, setError] = useState("");
   const ref = useRef<HTMLElement>(null);
   const size = product.sizes.find((s) => s.inches === inches)!;
+  const price = product.bundle.prices[inches][mount];
+  const { ops } = product.bundle;
+  const opsLabel = `${ops.cpu.replace("Intel Core ", "")}, ${ops.ram.replace(" DDR4", "")}, ${ops.ssd}`;
 
   useEffect(() => {
     const el = ref.current;
@@ -45,8 +92,15 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
   }, [added]);
 
   const add = async () => {
-    const item = { productId: product.id, name: product.name, inches, model: size.model };
-    track("add_to_quote", { item_id: product.id, item_name: product.name, size: String(inches) });
+    const item = { productId: product.id, name: product.name, inches, model: size.model, mount, priceClp: price };
+    track("add_to_quote", {
+      item_id: product.id,
+      item_name: product.name,
+      size: String(inches),
+      mount,
+      value: price,
+      currency: "CLP",
+    });
     if (commerce.id === "quote") {
       quoteList.add(item);
       setAdded(true);
@@ -62,7 +116,7 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
       ref={ref}
       id={product.id}
       className={cn(
-        "flex flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-line",
+        "flex h-full flex-col overflow-hidden rounded-3xl bg-paper ring-1 ring-line",
         highlight && "ring-2 ring-bronze",
       )}
     >
@@ -73,38 +127,50 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
         decoding="async"
         width={product.imageWidth}
         height={product.imageHeight}
-        className="aspect-[16/10] w-full object-cover"
+        className="aspect-[16/10] w-full object-contain p-6 md:p-8"
       />
-      <div className="flex flex-1 flex-col p-6 md:p-8">
+      <div className="flex flex-1 flex-col p-6 pt-0 md:p-8 md:pt-0">
         <p className="text-eyebrow text-bronze">{product.bestFor}</p>
         <h3 className="mt-2 text-title">{product.name}</h3>
         <p className="mt-3 text-text/75">{product.summary}</p>
-        <p className="mt-3 text-sm text-bronze">{t.ops}</p>
 
-        <fieldset className="mt-7">
-          <legend className="text-sm text-stone">{t.size}</legend>
-          <div className="mt-2 flex gap-2">
-            {product.sizes.map((s) => (
-              <label key={s.inches} className="relative">
-                <input
-                  type="radio"
-                  name={`size-${product.id}`}
-                  value={s.inches}
-                  checked={s.inches === inches}
-                  onChange={() => setInches(s.inches)}
-                  className="peer sr-only"
-                />
-                <span className="grid h-11 min-w-16 place-items-center rounded-full px-4 text-sm tabular-nums ring-1 ring-input transition-colors duration-150 peer-checked:bg-ink peer-checked:text-bone peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze">
-                  {s.inches}″
-                </span>
-              </label>
-            ))}
-          </div>
-          <p className="mt-2 text-xs text-stone tabular-nums">{size.model}</p>
-        </fieldset>
+        <div className="mt-7 flex flex-col gap-5">
+          <Choice
+            legend={t.size}
+            name={`size-${product.id}`}
+            options={product.sizes.map((s) => s.inches)}
+            value={inches}
+            onChange={setInches}
+            label={(v) => `${v}″`}
+          />
+          <Choice
+            legend={t.mount}
+            name={`mount-${product.id}`}
+            options={MOUNTS}
+            value={mount}
+            onChange={setMount}
+            label={(v) => t.mounts[v]}
+          />
+        </div>
+
+        <div className="mt-7 border-t border-line pt-6">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-title tabular-nums" aria-live="polite">
+              {clp(price)}
+            </span>
+            <span className="text-sm text-stone">{t.vat}</span>
+          </p>
+          <p className="mt-1 text-xs text-stone tabular-nums">
+            {size.model} · {t.mountNotes[mount]}
+          </p>
+          <p className="mt-4 text-sm text-text/75">
+            <span className="font-medium text-text">{t.includes}:</span>{" "}
+            {[...t.includesItems.map((i) => i.replace("{ops}", opsLabel)), t.mounts[mount]].join(" · ")}
+          </p>
+        </div>
 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
-          <button type="button" onClick={add} className="btn btn-ink relative h-12 min-w-56 overflow-hidden px-6">
+          <button type="button" onClick={add} className="btn btn-ink relative h-12 min-w-44 overflow-hidden px-6">
             <AnimatePresence mode="popLayout" initial={false}>
               <m.span
                 key={added ? "added" : "add"}
@@ -130,7 +196,7 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
           </a>
         </div>
         <p className="sr-only" aria-live="polite">
-          {added ? `${product.name} ${inches}″: ${t.added}` : ""}
+          {added ? `${product.name} ${inches}″, ${t.mounts[mount]}: ${t.added}` : ""}
         </p>
         {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
       </div>
@@ -138,19 +204,19 @@ function ProductCard({ product, t, highlight }: { product: Product; t: Dictionar
   );
 }
 
-export function Lineup({ products, t, highlight }: { products: Product[]; t: Dictionary["lineup"]; highlight?: string }) {
+export function Lineup({ products, t, highlight }: { products: PricedProduct[]; t: Dictionary["lineup"]; highlight?: string }) {
   return (
     <section id="modelos" className="bg-pearl py-24 md:py-36">
       <div className="container-page">
         <SectionHeader eyebrow={t.eyebrow} title={t.title} />
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {products.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.06}>
+            <Reveal key={p.id} delay={(i % 2) * 0.06} className="h-full">
               <ProductCard product={p} t={t} highlight={highlight === p.id} />
             </Reveal>
           ))}
         </div>
-
+        <p className="mt-8 max-w-3xl text-sm text-stone">{t.priceNote}</p>
       </div>
     </section>
   );

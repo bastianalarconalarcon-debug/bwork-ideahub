@@ -17,3 +17,8 @@ Thumbs.db
 
 # Caché de Cloudflare (contiene el ID de la cuenta)
 .wrangler/
+
+# Listas de precios y planillas (confidenciales)
+/*.xlsx
+/*.xls
+/*.csv

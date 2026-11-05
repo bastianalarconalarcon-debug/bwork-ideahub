@@ -5,7 +5,6 @@ import socialProofData from "@/data/social-proof.json";
 
 export type ProductSize = (typeof productsData.products)[number]["sizes"][number];
 export type Product = (typeof productsData.products)[number];
-export type CompareKey = keyof Product["compare"];
 export type Partner = (typeof partnersData.partners)[number];
 export type Campaign = (typeof campaignsData.campaigns)[number];
 

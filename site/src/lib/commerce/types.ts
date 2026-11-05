@@ -1,9 +1,16 @@
+/** Montaje del bundle: pedestal con ruedas o soporte de muro. */
+export type Mount = "stand" | "wall";
+
 export type CartItem = {
   productId: string;
   name: string;
   inches: number;
   model: string;
   quantity: number;
+  /** Montaje elegido (bundles). */
+  mount?: Mount;
+  /** Precio final del bundle en CLP con IVA, tal como se mostró. */
+  priceClp?: number;
 };
 
 export type CheckoutResult =

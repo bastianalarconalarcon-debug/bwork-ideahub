@@ -24,15 +24,15 @@ function set(next: CartItem[]) {
 export const quoteList = {
   add(item: Omit<CartItem, "quantity">, quantity = 1) {
     const list = current();
-    const i = list.findIndex((x) => x.productId === item.productId && x.inches === item.inches);
+    const i = list.findIndex((x) => x.productId === item.productId && x.inches === item.inches && x.mount === item.mount);
     if (i >= 0) {
       set(list.map((x, j) => (j === i ? { ...x, quantity: x.quantity + quantity } : x)));
     } else {
       set([...list, { ...item, quantity }]);
     }
   },
-  remove(productId: string, inches: number) {
-    set(current().filter((x) => !(x.productId === productId && x.inches === inches)));
+  remove(productId: string, inches: number, mount?: CartItem["mount"]) {
+    set(current().filter((x) => !(x.productId === productId && x.inches === inches && x.mount === mount)));
   },
   clear() {
     set([]);

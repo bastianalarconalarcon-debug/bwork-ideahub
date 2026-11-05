@@ -8,6 +8,7 @@ import { quoteList, useQuoteList } from "@/lib/commerce/quote-list";
 import { submitLead, type LeadForm } from "@/lib/leads";
 import { track } from "@/lib/tracking";
 import type { Product } from "@/lib/data";
+import { clp } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/i18n";
 
@@ -191,13 +192,15 @@ export function QuoteForm({ t, countries, products, forcedPartner, campaign, emb
                   <p className="text-sm font-medium">{t.listTitle}</p>
                   <ul className="mt-2 flex flex-col gap-1">
                     {items.map((i) => (
-                      <li key={`${i.productId}-${i.inches}`} className="flex items-center justify-between gap-3 text-sm">
+                      <li key={`${i.productId}-${i.inches}-${i.mount ?? ""}`} className="flex items-center justify-between gap-3 text-sm">
                         <span className="tabular-nums">
-                          {i.quantity} × {i.name} {i.inches}″ <span className="text-stone">({i.model})</span>
+                          {i.quantity} × {i.name} {i.inches}″{i.mount ? ` ${t.mounts[i.mount]}` : ""}{" "}
+                          <span className="text-stone">({i.model})</span>
+                          {i.priceClp ? <span className="ml-2 text-text/80">{clp(i.priceClp * i.quantity)}</span> : null}
                         </span>
                         <button
                           type="button"
-                          onClick={() => quoteList.remove(i.productId, i.inches)}
+                          onClick={() => quoteList.remove(i.productId, i.inches, i.mount)}
                           className="btn size-9 text-stone hover:text-text"
                           aria-label={`${t.remove} ${i.name} ${i.inches}″`}
                         >

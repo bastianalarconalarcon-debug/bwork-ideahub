@@ -13,12 +13,18 @@ import { Footer } from "@/components/site/Footer";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Nav } from "@/components/site/Nav";
 import { site } from "@/config/site";
-import { products, socialProof, type LandingOverrides } from "@/lib/data";
+import { products as rawProducts, socialProof, type LandingOverrides } from "@/lib/data";
+import { clp } from "@/lib/money";
+import { priceProduct } from "@/lib/pricing";
 import { getDictionary } from "@/i18n";
 
 /** La página completa. /, /p/[partner] y /c/[campana] la reutilizan con distintos textos. */
 export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }) {
   const t = getDictionary();
+  // Precios calculados aquí, en el servidor: al cliente solo llega el precio final.
+  const products = rawProducts.map(priceProduct);
+  const from = Math.min(...products.map((p) => p.bundle.from));
+  const faq = { ...t.faq, items: t.faq.items.map((i) => ({ ...i, a: i.a.replace("{desde}", clp(from)) })) };
 
   return (
     <>
@@ -44,7 +50,14 @@ export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }
               brand: { "@type": "Brand", name: "Huawei" },
               model: p.sizes.map((s) => s.model).join(", "),
               category: "Pantalla colaborativa interactiva",
-              seller: { "@id": `${site.url}/#org` },
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "CLP",
+                lowPrice: p.bundle.from,
+                highPrice: Math.max(...Object.values(p.bundle.prices).flatMap((m) => [m.stand, m.wall])),
+                offerCount: Object.keys(p.bundle.prices).length * 2,
+                seller: { "@id": `${site.url}/#org` },
+              },
             })),
           ],
         }}
@@ -85,7 +98,7 @@ export function LandingPage({ overrides = {} }: { overrides?: LandingOverrides }
           <SocialProof data={socialProof} t={t.socialProof} />
         </Suspense>
         <Suspense>
-          <Faq t={t.faq} />
+          <Faq t={faq} />
         </Suspense>
         <Suspense>
           <QuoteForm

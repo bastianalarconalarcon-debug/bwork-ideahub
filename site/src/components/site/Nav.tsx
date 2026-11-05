@@ -23,8 +23,7 @@ export function Nav({ t }: { t: Dictionary["nav"] }) {
   useMotionValueEvent(scrollY, "change", (y) => setCompact(y > 24));
 
   const links = [
-    { href: "#modelos", label: t.b3 },
-    { href: "#modelos", label: t.board },
+    { href: "#modelos", label: t.models },
     { href: "#especificaciones", label: t.specs },
     { href: "#preguntas", label: t.faq },
   ];

@@ -32,7 +32,7 @@ export function HeroIntro({ t, eyebrow, headline, subheadline, cta, as: Heading 
       </Heading>
       <p className="mt-5 max-w-3xl text-balance text-lead text-text/75">{subheadline || t.subheadline}</p>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="#cotizar" className="btn btn-champagne h-12 px-7 text-[1.0625rem]">
+        <a href="#modelos" className="btn btn-champagne h-12 px-7 text-[1.0625rem]">
           {cta || t.primaryCta}
         </a>
         {/* La demo aparece solo cuando hay un link para agendarla (site.contact.demoUrl). */}

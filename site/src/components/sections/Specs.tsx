@@ -16,7 +16,7 @@ export function Specs({ products, t }: { products: Product[]; t: Dictionary["spe
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-24">
           <SectionHeader eyebrow={t.eyebrow} title={t.title} />
-          <div role="tablist" aria-label={t.eyebrow} className="inline-flex rounded-full bg-secondary p-1">
+          <div role="tablist" aria-label={t.eyebrow} className="inline-flex max-w-full overflow-x-auto rounded-full bg-secondary p-1">
             {products.map((p) => (
               <button
                 key={p.id}
@@ -27,11 +27,11 @@ export function Specs({ products, t }: { products: Product[]; t: Dictionary["spe
                 aria-controls="specs-panel"
                 onClick={() => setActive(p.id)}
                 className={cn(
-                  "btn h-11 px-5 text-sm",
+                  "btn h-11 shrink-0 px-5 text-sm",
                   p.id === active ? "bg-ink text-bone" : "text-text/75 hover:text-text",
                 )}
               >
-                {p.name}
+                {p.name.replace("IdeaHub ", "")}
               </button>
             ))}
           </div>
